@@ -1,5 +1,5 @@
-const CACHE='arbeitszeit-v6-2-6-icon';
-const BUILD='6.2.6-icon';
+const CACHE='arbeitszeit-v6-3-0-shortcuts';
+const BUILD='6.3.0-shortcuts';
 const INDEX=new URL('./index.html',self.registration.scope).href;
 const ASSETS=['./manifest.webmanifest','./icon-192.png?v=626','./icon-512.png?v=626'];
 async function isBuild(response){return response.ok&&(await response.clone().text()).includes('name="app-build" content="'+BUILD+'"');}
