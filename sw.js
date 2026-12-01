@@ -1,5 +1,5 @@
-const CACHE='arbeitszeit-v6-4-7-compact-account';
-const BUILD='6.4.7-compact-account';
+const CACHE='arbeitszeit-v6-4-8-cost-centers';
+const BUILD='6.4.8-cost-centers';
 const INDEX=new URL('./index.html',self.registration.scope).href;
 const ASSETS=['./manifest.webmanifest','./icon-192.png?v=626','./icon-512.png?v=626'];
 async function isBuild(response){return response.ok&&(await response.clone().text()).includes('name="app-build" content="'+BUILD+'"');}
