@@ -1,5 +1,5 @@
-const CACHE='arbeitszeit-v6-4-12-page-navigation';
-const BUILD='6.4.12-page-navigation';
+const CACHE='arbeitszeit-v6-4-13-cost-center-reports';
+const BUILD='6.4.13-cost-center-reports';
 const INDEX=new URL('./index.html',self.registration.scope).href;
 const ASSETS=['./manifest.webmanifest','./icon-192.png?v=626','./icon-512.png?v=626'];
 async function isBuild(response){return response.ok&&(await response.clone().text()).includes('name="app-build" content="'+BUILD+'"');}
