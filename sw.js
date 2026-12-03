@@ -1,5 +1,5 @@
-const CACHE='arbeitszeit-v6-4-22-trip-settings';
-const BUILD='6.4.22-trip-settings';
+const CACHE='arbeitszeit-v6-4-23-trip-pages';
+const BUILD='6.4.23-trip-pages';
 const INDEX=new URL('./index.html',self.registration.scope).href;
 const ASSETS=['./manifest.webmanifest','./icon-192.png?v=626','./icon-512.png?v=626'];
 async function isBuild(response){return response.ok&&(await response.clone().text()).includes('name="app-build" content="'+BUILD+'"');}
