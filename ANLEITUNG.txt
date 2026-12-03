@@ -1,4 +1,4 @@
-Version 6.4.30 – Einheitliches App-Design
+Version 6.4.31 – Schalterkorrektur & Arbeitszeitkontrolle
 Alle Dateien in das bestehende GitHub-Pages-Hauptverzeichnis hochladen. Keine App-Daten oder Safari-Websitedaten löschen. Nach Veröffentlichung App vollständig schließen und erneut öffnen; ggf. unter Mehr > App-Informationen nach Updates suchen. Die vorhandenen Arbeitszeitdaten und Designprofile bleiben unberührt.
 
 Haptik: kurze Rückmeldung für Navigation, Buttons und Auswahlfelder; unterschiedliche Muster für erfolgreiches Speichern und erkannte Fehler. Nur bei unterstützter Vibration API und tatsächlicher Bedienung. Kein Feedback beim Scrollen oder automatischen Aktualisieren. Safari/iOS unterstützt die Vibration API nicht; dort bleiben die bestehenden visuellen Rückmeldungen erhalten.
@@ -6,3 +6,5 @@ Haptik: kurze Rückmeldung für Navigation, Buttons und Auswahlfelder; unterschi
 Unter Mehr > Einstellungen > Haptisches Feedback lässt sich die Vibration dauerhaft ein- und ausschalten (standardmäßig ein). „Vibration testen“ ist nur bei eingeschalteter Haptik und verfügbarer Vibration API aktiv. Die Einstellung ist geräte- und browserbezogen.
 
 Neue app-eigene Auswahlansichten, Schalter und Listen für Arbeitsorte und Ausgaben; bestehende Formularwerte, Berechnungen und Sicherungsformate bleiben erhalten. Datumseingaben verwenden weiterhin den nativen Kalender.
+
+Schalter appweit vereinheitlicht und Arbeitszeitkontrolle übersichtlicher gestaltet. Rundungs- und Speicherlogik unverändert.

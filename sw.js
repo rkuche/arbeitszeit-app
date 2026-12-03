@@ -1,7 +1,7 @@
-const CACHE='arbeitszeit-v6-4-30-unified-controls';
-const BUILD='6.4.30-unified-controls';
+const CACHE='arbeitszeit-v6-4-31-switch-review';
+const BUILD='6.4.31-switch-review';
 const INDEX=new URL('./index.html',self.registration.scope).href;
-const ASSETS=['./manifest.webmanifest','./icon-192.png?v=630','./icon-512.png?v=630'];
+const ASSETS=['./manifest.webmanifest','./icon-192.png?v=631','./icon-512.png?v=631'];
 async function isBuild(response){return response.ok&&(await response.clone().text()).includes('name="app-build" content="'+BUILD+'"');}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
