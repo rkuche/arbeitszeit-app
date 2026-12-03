@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Meine Arbeitszeit 6.4.26 – Navigation und Scrollverhalten</title><meta name="app-build" content="6.4.26-scroll-layout"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#007aff"><link rel="apple-touch-icon" href="icon-192.png?v=626"><style>
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Meine Arbeitszeit 6.4.27 – Flüssiges Scrollverhalten</title><meta name="app-build" content="6.4.27-stable-scroll"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#007aff"><link rel="apple-touch-icon" href="icon-192.png?v=627"><style>
 :root{color-scheme:light;--bg:#f3f5f8;--card:#fff;--text:#182536;--muted:#657387;--line:#dce2ea;--accent:#176b64}body.dark{color-scheme:dark;--bg:#101722;--card:#1c2635;--text:#e7edf5;--muted:#a9b7c9;--line:#354357;--accent:#62c9b5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui}main{max-width:1050px;margin:auto;padding:20px}header,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 14px}p{color:var(--muted)}section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}.stat{padding:15px;border:1px solid var(--line);border-radius:12px}.stat b{display:block;font-size:25px;margin-top:5px}small,label{color:var(--muted)}button,input,select{font:inherit;border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--card);color:var(--text)}button{cursor:pointer}button.primary{background:var(--accent);color:var(--bg);font-weight:700}button:disabled{opacity:.4;cursor:default}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}label{display:grid;gap:5px}input,select{min-width:0;width:100%}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px}tr.weekend{opacity:.65}.scroll{overflow:auto}.clock{font-size:44px;font-variant-numeric:tabular-nums;font-weight:700;margin:8px 0}.positive{color:var(--accent)}.negative{color:#d65b51}button.mini{padding:5px 9px}#notice{min-height:20px;color:var(--accent)}@media(max-width:500px){main{padding:12px}.clock{font-size:36px}section{padding:13px}}
 
 :root{--bg:#eef2f7;--card:#fff;--accent:#176b64}body.dark{--bg:#111827;--card:#1d2939;--accent:#72d5bd}main{max-width:760px;padding:26px 22px 115px}header{margin-bottom:24px}header h1{letter-spacing:-1px;font-size:30px}header button{border:0;background:var(--card);border-radius:99px}section{border:0;box-shadow:0 5px 24px #152a4410;border-radius:24px;padding:24px;margin:0}section[hidden]{display:none}h2{font-size:23px;letter-spacing:-.5px;margin-bottom:24px}.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}label{font-size:13px;font-weight:600}input,select{padding:14px 12px;border-radius:13px;font-size:16px;background:var(--bg);min-height:50px}.preview{background:var(--bg);border-radius:18px;padding:22px;margin-top:24px;display:grid;gap:7px;text-align:center}.preview strong{font-size:42px;letter-spacing:-2px;font-variant-numeric:tabular-nums;color:var(--accent)}.save{width:100%;padding:15px;border:0;border-radius:15px;color:white!important;background:#176b64!important}#remove{border:0;color:var(--muted);background:transparent;display:block;margin:auto}nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}nav button{border:0;background:transparent;color:var(--muted);font-size:12px;display:grid;justify-items:center;gap:3px;min-width:0;flex:1;max-width:160px;padding:9px 2px;border-radius:14px}nav button span{font-size:24px;line-height:1}nav button.active{color:var(--accent);background:var(--bg);font-weight:700}.stat{background:var(--bg);border:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:23px}#overview .row h2{margin:0}#overview .row{margin-bottom:12px}#overview input{width:150px!important}#notice{text-align:center}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:480px){main{padding:18px 12px 105px}header h1{font-size:25px}header small{font-size:11px}header button{font-size:11px}section{padding:18px 15px}.fields{gap:15px 10px}nav{gap:2px}.stat b{font-size:20px}}
@@ -488,7 +488,7 @@ body[data-gesture-animation609=false] .drawer.float6410{transition:none!importan
 .tripList6423 .listRow617{padding:9px 0;min-height:48px}.tripList6423 .value617{white-space:nowrap;flex:none}.tripList6423 .words617{overflow-wrap:anywhere}.tripList6423 .listRow617:last-child{border-bottom:0}.tripHost6423>:not(.tripPage6423){display:none!important}.tripPage6423{display:grid;gap:12px;min-width:0;padding:0 0 12px}.tripPage6423 .card640{margin:0}.tripPage6423 .row640>span{overflow-wrap:anywhere}.tripHead6423{display:flex;align-items:center;gap:10px;padding:4px 0}.tripHead6423 h2{margin:0;font-size:1.15em}.tripHead6423 button{padding:0;width:44px;min-height:44px;font-size:30px;color:var(--accent);background:transparent;border:0;box-shadow:none}.tripTotal6423{display:flex;align-items:center;justify-content:space-between;padding-top:10px}.tripTotal6423 strong{font-size:1.35em}.tripPage6423>.action640{width:100%;margin:0;min-height:44px}.tripPage6423>.primary{background:var(--accent);color:white}.tripEntry6423 header .headActions,.tripEntry6423 header .entryBack625,.tripEntry6423 header .pageBack6412{visibility:hidden}.tripEntry6423 nav{opacity:.75}.sheet52.tripHost6423{inset:0!important;margin:0!important;width:100%!important;max-width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;padding:calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))!important;background:var(--bg)!important;overflow:auto!important}.sheet52.tripHost6423::backdrop{background:var(--bg)!important}.tripPage6423 [hidden],#morePage [data-view=siteEdit6423] [hidden]{display:none!important}.siteProfileList6423 .listRow617{min-height:52px}.siteProfileList6423 .words617{overflow-wrap:anywhere}.siteProfileList6423 .value617{white-space:normal;text-align:right}.siteProfileList6423 .settingsHint611{padding:8px 0}.tripPage6423 .settingsCard611{margin:0}.tripPage6423 .switchRow617{min-height:44px}.tripPage6423 .settingsHint611{margin:8px 0}
 /* 6.4.25 – full-page choice lists, original controls remain the draft model. */
 body .tripPage6423 .pickerSource6425{display:none!important}.tripPage6423.pickOpen6425>:not(.pickPage6425){display:none!important}.pickPage6425{display:grid;gap:12px;min-width:0}.pickPage6425 .check617{flex:none;min-width:22px;text-align:right;color:var(--accent);font-weight:700}.pickPage6425 .listRow617,.tripPage6423 .pickRow6425{white-space:normal;overflow-wrap:anywhere;min-width:0}.tripPage6423 .pickRow6425 .words617{white-space:normal;overflow-wrap:anywhere}.tripPage6423 .pickRow6425[hidden]{display:none!important}.tripPage6423 .pickRow6425 .words617 small{white-space:normal;max-width:none}.tripPage6423 .pickSwitch6425{padding:9px 0}.tripPage6423 .routeSummary6425{padding:9px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.87em}.tripPage6423 .routeSummary6425 strong{white-space:nowrap}.pickPage6425 .listRow617:focus-visible,.pickRow6425:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-/* 6.4.26 – one scroll reserve for all document pages; fixed nav styling is unchanged. */
+/* 6.4.27 – one scroll reserve for all document pages; fixed nav styling is unchanged. */
 @media screen{
  :root{--626-scroll-space:calc(149px + env(safe-area-inset-bottom));--626-viewport-top:0px;--626-viewport-bottom:0px}
  html{scroll-padding-bottom:var(--626-scroll-space)}
@@ -603,7 +603,7 @@ let c5=children5('edit');makeView5('edit','entry',c5);let quick5=makeView5('edit
 let d5=children5('timeAccount');makeView5('timeAccount','balance',d5.slice(0,4));makeView5('timeAccount','transfer',[d5[4]]);makeView5('timeAccount','manual',[d5[5]]);makeView5('timeAccount','development',[d5[6]]);makeView5('timeAccount','history',[d5[7]]);
 let e5=children5('settingsPage');makeView5('settingsPage','general',[e5[0],e5[1],e5[4]]);makeView5('settingsPage','targets',[e5[2]]);let std5=e5[3],vf5=std5.querySelector('.fields'),vacFields5=document.createElement('div');vacFields5.className='fields';Array.from(vf5.children).slice(4).forEach(n=>vacFields5.append(n));std5.querySelector('h2').textContent='Standardarbeitszeiten';makeView5('settingsPage','standard',[std5]);let vv5=makeView5('settingsPage','vacsettings',[vacFields5]);heading5(vv5,'Urlaubseinstellungen');e5[5].classList.add('sharedSave');$('settingsPage').append(e5[5]);
 let f5=children5('exportPage'),ex5=f5[1];let exp5=makeView5('exportPage','export',[f5[0],$('export')]);exp5.querySelector('h2').textContent='Excel-Export';let exportMonth5=document.createElement('input');exportMonth5.type='month';exportMonth5.value=$('month').value;let exportLabel5=document.createElement('label');exportLabel5.textContent='Exportmonat';exportLabel5.append(exportMonth5);exp5.insertBefore(exportLabel5,$('export'));exportMonth5.onchange=()=>{$('month').value=exportMonth5.value;render()};let backup5=makeView5('exportPage','backup',[$('backup'),$('restore'),$('file'),f5[2]]);heading5(backup5,'Datensicherung');ex5.remove();
-let g5=children5('morePage');makeView5('morePage','more',g5);let about5=makeView5('morePage','about');heading5(about5,'Meine Arbeitszeit 6.4.26 – Navigation und Scrollverhalten');about5.innerHTML+='<p>Persönliches Arbeitszeitkonto · iOS Widget Edition</p><p>Alle Daten bleiben im Browser. Für die iPhone-Installation muss das PWA-Paket über HTTPS bereitgestellt werden. Eine Synchronisierung ist nicht enthalten.</p>';
+let g5=children5('morePage');makeView5('morePage','more',g5);let about5=makeView5('morePage','about');heading5(about5,'Meine Arbeitszeit 6.4.27 – Flüssiges Scrollverhalten');about5.innerHTML+='<p>Persönliches Arbeitszeitkonto · iOS Widget Edition</p><p>Alle Daten bleiben im Browser. Für die iPhone-Installation muss das PWA-Paket über HTTPS bereitgestellt werden. Eine Synchronisierung ist nicht enthalten.</p>';
 let header5=document.querySelector('header'),headTitle5=header5.querySelector('h1'),headSmall5=header5.querySelector('small'),actions5=document.createElement('div');actions5.className='headActions';actions5.append($('theme'));let menu5=document.createElement('button');menu5.id='menuToggle';menu5.textContent='☰ Menü';menu5.setAttribute('aria-expanded','false');menu5.setAttribute('aria-controls','drawer5');actions5.append(menu5);header5.append(actions5);
 let backdrop5=document.createElement('div');backdrop5.className='drawerBackdrop';let drawer5=document.createElement('aside');drawer5.id='drawer5';drawer5.className='drawer';drawer5.setAttribute('role','dialog');drawer5.setAttribute('aria-modal','true');drawer5.setAttribute('aria-labelledby','drawerTitle5');drawer5.inert=true;drawer5.innerHTML='<div class="drawerHead"><h2 id="drawerTitle5"></h2><button id="drawerClose5" aria-label="Menü schließen">×</button></div><div id="drawerList5" class="drawerList"></div>';document.body.append(backdrop5,drawer5);
 let group5='dashboard',sub5='dash',open5=false;function toggle5(open,focus=true){if(open)space6();open5=open;drawer5.classList.toggle('open',open);backdrop5.classList.toggle('open',open);document.body.classList.toggle('drawerOpen',open);drawer5.inert=!open;document.querySelector('main').inert=open;document.querySelector('nav').inert=open;menu5.setAttribute('aria-expanded',String(open));if(focus)(open?$('drawerClose5'):menu5).focus({preventScroll:true});if(open)drawer5.scrollTop=0}
@@ -737,33 +737,50 @@ items52.sort((a,b)=>a.id==='punch541'?-1:b.id==='punch541'?1:0);
 function header6(){let active=group5==='dashboard'&&sub5==='dash';document.body.classList.toggle('dash6',active);if(active){headTitle5.textContent=title52.textContent;headSmall5.textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});}}
 const navBefore6=navigate5;navigate5=function(g,id){navBefore6(g,id);header6();};const greetBefore6=greet52;greet52=function(){greetBefore6();header6();};setInterval(header6,60000);
 const punchBefore6=updatePunch541;updatePunch541=function(){punchBefore6();if(!state.punch53){const info=$('punchStatus541');info.hidden=false;info.textContent='○ Noch nicht eingestempelt';}};
-// 6.4.26: measure the actual fixed navigation in layout coordinates, not just innerHeight.
-// Keep the measurement on the root so both document scroll-padding and descendants inherit it.
+// 6.4.27: the document reserve depends on the fixed nav's size, never its
+// viewport-relative position. iOS rubber-banding must not change scrollHeight.
+const scrollRoot627=document.documentElement;
+let navSpace627=0,keyboardSpace627=0,keyboardKey627='',spaceFrame627=0;
+function putSpace627(name,value){const px=Math.ceil(value)+'px';if(scrollRoot627.style.getPropertyValue(name)!==px)scrollRoot627.style.setProperty(name,px)}
+function reserveSpace627(){putSpace627('--626-scroll-space',Math.max(navSpace627,keyboardSpace627)+24)}
 function space6(){
- const root=document.documentElement,n=document.querySelector('nav');if(!n)return;
- const r=n.getBoundingClientRect(),bottom=parseFloat(getComputedStyle(n).bottom),layoutH=root.clientHeight||window.innerHeight;
- const vv=window.visualViewport,unzoomed=vv&&Math.abs(vv.scale-1)<0.02&&vv.height>0;
- const visibleTop=unzoomed?Math.max(0,vv.offsetTop):0;
- const visibleH=unzoomed?Math.min(layoutH,vv.height):layoutH;
- const viewportBottom=Math.max(0,layoutH-visibleTop-visibleH);
- const fixedExtent=r.height+Math.max(0,Number.isFinite(bottom)?bottom:0);
- const navSpace=r.height>0?Math.ceil(Math.max(fixedExtent,layoutH-r.top)):0;
- const put=(name,value)=>{const px=Math.ceil(value)+'px';if(root.style.getPropertyValue(name)!==px)root.style.setProperty(name,px)};
- put('--dash6-nav-space',navSpace);
- put('--606-drawer-bottom',fixedExtent+10);
- // The keyboard may reduce the visual viewport without resizing the layout viewport.
- // Do not add the keyboard twice when the fixed navigation has already moved above it.
- put('--626-scroll-space',Math.max(navSpace,viewportBottom)+24);
- put('--626-viewport-top',visibleTop);put('--626-viewport-height',visibleH);put('--626-viewport-bottom',viewportBottom);
+ const n=document.querySelector('nav');if(!n)return;
+ const bottom=parseFloat(getComputedStyle(n).bottom);
+ // offsetHeight is a layout size; getBoundingClientRect().top can move during elastic scrolling.
+ navSpace627=n.offsetHeight?Math.ceil(n.offsetHeight+Math.max(0,Number.isFinite(bottom)?bottom:0)):0;
+ putSpace627('--dash6-nav-space',navSpace627);putSpace627('--606-drawer-bottom',navSpace627+10);
+ reserveSpace627();
 }
-let spaceFrame626=0;
-function scheduleSpace626(){if(spaceFrame626)return;spaceFrame626=requestAnimationFrame(()=>{spaceFrame626=0;space6()})}
-if(typeof ResizeObserver!=='undefined'){const resize626=new ResizeObserver(scheduleSpace626);resize626.observe(document.querySelector('nav'));resize626.observe(document.querySelector('main'))}
-window.addEventListener('resize',scheduleSpace626);window.addEventListener('orientationchange',scheduleSpace626);window.addEventListener('pageshow',scheduleSpace626);
-if(window.visualViewport){window.visualViewport.addEventListener('resize',scheduleSpace626);window.visualViewport.addEventListener('scroll',scheduleSpace626)}
-document.addEventListener('visibilitychange',scheduleSpace626);document.addEventListener('focusin',scheduleSpace626);document.addEventListener('focusout',scheduleSpace626);document.addEventListener('toggle',scheduleSpace626,true);
-new MutationObserver(scheduleSpace626).observe(document.body,{attributes:true,attributeFilter:['class','data-design-nav','data-design-nav-labels','data-design-nav-icons','style']});
-document.fonts?.ready.then(scheduleSpace626);space6();header6();updatePunch541();
+function editable627(){
+ const e=document.activeElement;if(!e||e.disabled||e.readOnly)return false;
+ return e.isContentEditable||e.matches('textarea,input:not([type]),input[type=text],input[type=search],input[type=number],input[type=tel],input[type=url],input[type=email],input[type=password]');
+}
+function keyboard627(){
+ const vv=window.visualViewport,h=scrollRoot627.clientHeight||window.innerHeight;
+ const height=vv&&Math.abs(vv.scale-1)<0.02?Math.round(vv.height):0;
+ // A keyboard-sized reduction with an editable field focused is distinct from browser chrome/bounce.
+ const active=editable627()&&height>0&&h-height>=100;
+ const key=active?h+':'+height:'';
+ if(key===keyboardKey627)return;
+ keyboardKey627=key;
+ keyboardSpace627=active?Math.max(0,h-height):0;
+ if(active){
+  const top=Math.max(0,Math.min(h-height,Math.round(vv.offsetTop)||0));
+  putSpace627('--626-viewport-top',top);putSpace627('--626-viewport-height',height);putSpace627('--626-viewport-bottom',h-top-height);
+ }else{
+  for(const name of ['--626-viewport-top','--626-viewport-height','--626-viewport-bottom'])scrollRoot627.style.removeProperty(name);
+ }
+ reserveSpace627();
+}
+function scheduleSpace627(){if(spaceFrame627)return;spaceFrame627=requestAnimationFrame(()=>{spaceFrame627=0;space6();keyboard627()})}
+// Observe only the navigation, never main (whose padding is our output).
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(scheduleSpace627).observe(document.querySelector('nav'));
+window.addEventListener('resize',scheduleSpace627);window.addEventListener('orientationchange',scheduleSpace627);window.addEventListener('pageshow',scheduleSpace627);
+// No scroll listener: regular scrolling and elastic overscroll remain entirely native.
+if(window.visualViewport)window.visualViewport.addEventListener('resize',()=>{if(editable627()||keyboardKey627)scheduleSpace627()});
+document.addEventListener('visibilitychange',scheduleSpace627);document.addEventListener('focusin',scheduleSpace627);document.addEventListener('focusout',scheduleSpace627);
+new MutationObserver(scheduleSpace627).observe(document.body,{attributes:true,attributeFilter:['data-design-nav','data-design-nav-labels','data-design-nav-icons']});
+document.fonts?.ready.then(scheduleSpace627);space6();keyboard627();header6();updatePunch541();
 
 
 // 6.0 – entry page presentation only; keep existing controls and handlers.
@@ -803,7 +820,7 @@ noteTitle6.textContent='Notiz hinzufügen / bearbeiten';noteTitle6.insertAdjacen
 
 // Update handling: only caches are changed; no application storage is removed.
 (function(){
- const panel=make52('div','updatePanel601'), info=make52('p','','Build 6.4.26 · Navigation und Scrollverhalten'), btn=make52('button','','Nach Updates suchen und neu laden');btn.type='button';panel.append(info,btn);about5.append(panel);
+ const panel=make52('div','updatePanel601'), info=make52('p','','Build 6.4.27 · Flüssiges Scrollverhalten'), btn=make52('button','','Nach Updates suchen und neu laden');btn.type='button';panel.append(info,btn);about5.append(panel);
  if(!('serviceWorker' in navigator)||!(location.protocol==='https:'||location.hostname==='localhost')){btn.disabled=true;info.textContent+=' · Update nur in der Online-App verfügbar';return;}
  const sw=navigator.serviceWorker;let reg, hadController=!!sw.controller, busy=false;
  sw.addEventListener('controllerchange',()=>{if(hadController)info.textContent='Update verfügbar. Speichere offene Eingaben und lade die App neu.';hadController=true;});
@@ -1028,7 +1045,7 @@ const nonneg620=v=>Number.isFinite(v)&&v>=0;
 const days620=v=>Array.isArray(v)&&v.length===7&&v.every(n=>Number.isInteger(n)&&n>=0&&n<1440);
 const ensure620=(ok,message)=>{if(!ok)throw new Error(message)};
 function snapshotBackup620(){return {state,appearance:{design:design54,profiles:profiles54},widgets:prefs52,gestures:gesture609};}
-function makeBackup620(){return {format:backupFormat620,version:1,appVersion:'6.4.26',createdAt:new Date().toISOString(),data:snapshotBackup620()};}
+function makeBackup620(){return {format:backupFormat620,version:1,appVersion:'6.4.27',createdAt:new Date().toISOString(),data:snapshotBackup620()};}
 function checkState620(s){
  ensure620(object620(s)&&object620(s.entries)&&object620(s.settings),'Arbeitszeitdaten oder Einstellungen fehlen.');const q=s.settings;
  ensure620(Object.hasOwn(regions,q.region)&&date620(q.account)&&q.account>='1900-01-01'&&q.account<=nowDay()&&nonneg620(q.weekly)&&q.weekly<=168&&Number.isFinite(q.opening),'Ungültige Grundeinstellungen.');
