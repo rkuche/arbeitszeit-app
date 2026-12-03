@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Meine Arbeitszeit 6.4.28 – Haptisches Feedback</title><meta name="app-build" content="6.4.28-haptic-feedback"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#007aff"><link rel="apple-touch-icon" href="icon-192.png?v=628"><style>
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Meine Arbeitszeit 6.4.29 – Haptik-Einstellungen</title><meta name="app-build" content="6.4.29-haptic-settings"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#007aff"><link rel="apple-touch-icon" href="icon-192.png?v=629"><style>
 :root{color-scheme:light;--bg:#f3f5f8;--card:#fff;--text:#182536;--muted:#657387;--line:#dce2ea;--accent:#176b64}body.dark{color-scheme:dark;--bg:#101722;--card:#1c2635;--text:#e7edf5;--muted:#a9b7c9;--line:#354357;--accent:#62c9b5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui}main{max-width:1050px;margin:auto;padding:20px}header,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 14px}p{color:var(--muted)}section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}.stat{padding:15px;border:1px solid var(--line);border-radius:12px}.stat b{display:block;font-size:25px;margin-top:5px}small,label{color:var(--muted)}button,input,select{font:inherit;border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--card);color:var(--text)}button{cursor:pointer}button.primary{background:var(--accent);color:var(--bg);font-weight:700}button:disabled{opacity:.4;cursor:default}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}label{display:grid;gap:5px}input,select{min-width:0;width:100%}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px}tr.weekend{opacity:.65}.scroll{overflow:auto}.clock{font-size:44px;font-variant-numeric:tabular-nums;font-weight:700;margin:8px 0}.positive{color:var(--accent)}.negative{color:#d65b51}button.mini{padding:5px 9px}#notice{min-height:20px;color:var(--accent)}@media(max-width:500px){main{padding:12px}.clock{font-size:36px}section{padding:13px}}
 
 :root{--bg:#eef2f7;--card:#fff;--accent:#176b64}body.dark{--bg:#111827;--card:#1d2939;--accent:#72d5bd}main{max-width:760px;padding:26px 22px 115px}header{margin-bottom:24px}header h1{letter-spacing:-1px;font-size:30px}header button{border:0;background:var(--card);border-radius:99px}section{border:0;box-shadow:0 5px 24px #152a4410;border-radius:24px;padding:24px;margin:0}section[hidden]{display:none}h2{font-size:23px;letter-spacing:-.5px;margin-bottom:24px}.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}label{font-size:13px;font-weight:600}input,select{padding:14px 12px;border-radius:13px;font-size:16px;background:var(--bg);min-height:50px}.preview{background:var(--bg);border-radius:18px;padding:22px;margin-top:24px;display:grid;gap:7px;text-align:center}.preview strong{font-size:42px;letter-spacing:-2px;font-variant-numeric:tabular-nums;color:var(--accent)}.save{width:100%;padding:15px;border:0;border-radius:15px;color:white!important;background:#176b64!important}#remove{border:0;color:var(--muted);background:transparent;display:block;margin:auto}nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}nav button{border:0;background:transparent;color:var(--muted);font-size:12px;display:grid;justify-items:center;gap:3px;min-width:0;flex:1;max-width:160px;padding:9px 2px;border-radius:14px}nav button span{font-size:24px;line-height:1}nav button.active{color:var(--accent);background:var(--bg);font-weight:700}.stat{background:var(--bg);border:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:23px}#overview .row h2{margin:0}#overview .row{margin-bottom:12px}#overview input{width:150px!important}#notice{text-align:center}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:480px){main{padding:18px 12px 105px}header h1{font-size:25px}header small{font-size:11px}header button{font-size:11px}section{padding:18px 15px}.fields{gap:15px 10px}nav{gap:2px}.stat b{font-size:20px}}
@@ -603,7 +603,7 @@ let c5=children5('edit');makeView5('edit','entry',c5);let quick5=makeView5('edit
 let d5=children5('timeAccount');makeView5('timeAccount','balance',d5.slice(0,4));makeView5('timeAccount','transfer',[d5[4]]);makeView5('timeAccount','manual',[d5[5]]);makeView5('timeAccount','development',[d5[6]]);makeView5('timeAccount','history',[d5[7]]);
 let e5=children5('settingsPage');makeView5('settingsPage','general',[e5[0],e5[1],e5[4]]);makeView5('settingsPage','targets',[e5[2]]);let std5=e5[3],vf5=std5.querySelector('.fields'),vacFields5=document.createElement('div');vacFields5.className='fields';Array.from(vf5.children).slice(4).forEach(n=>vacFields5.append(n));std5.querySelector('h2').textContent='Standardarbeitszeiten';makeView5('settingsPage','standard',[std5]);let vv5=makeView5('settingsPage','vacsettings',[vacFields5]);heading5(vv5,'Urlaubseinstellungen');e5[5].classList.add('sharedSave');$('settingsPage').append(e5[5]);
 let f5=children5('exportPage'),ex5=f5[1];let exp5=makeView5('exportPage','export',[f5[0],$('export')]);exp5.querySelector('h2').textContent='Excel-Export';let exportMonth5=document.createElement('input');exportMonth5.type='month';exportMonth5.value=$('month').value;let exportLabel5=document.createElement('label');exportLabel5.textContent='Exportmonat';exportLabel5.append(exportMonth5);exp5.insertBefore(exportLabel5,$('export'));exportMonth5.onchange=()=>{$('month').value=exportMonth5.value;render()};let backup5=makeView5('exportPage','backup',[$('backup'),$('restore'),$('file'),f5[2]]);heading5(backup5,'Datensicherung');ex5.remove();
-let g5=children5('morePage');makeView5('morePage','more',g5);let about5=makeView5('morePage','about');heading5(about5,'Meine Arbeitszeit 6.4.28 – Haptisches Feedback');about5.innerHTML+='<p>Persönliches Arbeitszeitkonto · iOS Widget Edition</p><p>Alle Daten bleiben im Browser. Für die iPhone-Installation muss das PWA-Paket über HTTPS bereitgestellt werden. Eine Synchronisierung ist nicht enthalten.</p>';
+let g5=children5('morePage');makeView5('morePage','more',g5);let about5=makeView5('morePage','about');heading5(about5,'Meine Arbeitszeit 6.4.29 – Haptik-Einstellungen');about5.innerHTML+='<p>Persönliches Arbeitszeitkonto · iOS Widget Edition</p><p>Alle Daten bleiben im Browser. Für die iPhone-Installation muss das PWA-Paket über HTTPS bereitgestellt werden. Eine Synchronisierung ist nicht enthalten.</p>';
 let header5=document.querySelector('header'),headTitle5=header5.querySelector('h1'),headSmall5=header5.querySelector('small'),actions5=document.createElement('div');actions5.className='headActions';actions5.append($('theme'));let menu5=document.createElement('button');menu5.id='menuToggle';menu5.textContent='☰ Menü';menu5.setAttribute('aria-expanded','false');menu5.setAttribute('aria-controls','drawer5');actions5.append(menu5);header5.append(actions5);
 let backdrop5=document.createElement('div');backdrop5.className='drawerBackdrop';let drawer5=document.createElement('aside');drawer5.id='drawer5';drawer5.className='drawer';drawer5.setAttribute('role','dialog');drawer5.setAttribute('aria-modal','true');drawer5.setAttribute('aria-labelledby','drawerTitle5');drawer5.inert=true;drawer5.innerHTML='<div class="drawerHead"><h2 id="drawerTitle5"></h2><button id="drawerClose5" aria-label="Menü schließen">×</button></div><div id="drawerList5" class="drawerList"></div>';document.body.append(backdrop5,drawer5);
 let group5='dashboard',sub5='dash',open5=false;function toggle5(open,focus=true){if(open)space6();open5=open;drawer5.classList.toggle('open',open);backdrop5.classList.toggle('open',open);document.body.classList.toggle('drawerOpen',open);drawer5.inert=!open;document.querySelector('main').inert=open;document.querySelector('nav').inert=open;menu5.setAttribute('aria-expanded',String(open));if(focus)(open?$('drawerClose5'):menu5).focus({preventScroll:true});if(open)drawer5.scrollTop=0}
@@ -820,7 +820,7 @@ noteTitle6.textContent='Notiz hinzufügen / bearbeiten';noteTitle6.insertAdjacen
 
 // Update handling: only caches are changed; no application storage is removed.
 (function(){
- const panel=make52('div','updatePanel601'), info=make52('p','','Build 6.4.28 · Haptisches Feedback'), btn=make52('button','','Nach Updates suchen und neu laden');btn.type='button';panel.append(info,btn);about5.append(panel);
+ const panel=make52('div','updatePanel601'), info=make52('p','','Build 6.4.29 · Haptik-Einstellungen'), btn=make52('button','','Nach Updates suchen und neu laden');btn.type='button';panel.append(info,btn);about5.append(panel);
  if(!('serviceWorker' in navigator)||!(location.protocol==='https:'||location.hostname==='localhost')){btn.disabled=true;info.textContent+=' · Update nur in der Online-App verfügbar';return;}
  const sw=navigator.serviceWorker;let reg, hadController=!!sw.controller, busy=false;
  sw.addEventListener('controllerchange',()=>{if(hadController)info.textContent='Update verfügbar. Speichere offene Eingaben und lade die App neu.';hadController=true;});
@@ -1045,7 +1045,7 @@ const nonneg620=v=>Number.isFinite(v)&&v>=0;
 const days620=v=>Array.isArray(v)&&v.length===7&&v.every(n=>Number.isInteger(n)&&n>=0&&n<1440);
 const ensure620=(ok,message)=>{if(!ok)throw new Error(message)};
 function snapshotBackup620(){return {state,appearance:{design:design54,profiles:profiles54},widgets:prefs52,gestures:gesture609};}
-function makeBackup620(){return {format:backupFormat620,version:1,appVersion:'6.4.28',createdAt:new Date().toISOString(),data:snapshotBackup620()};}
+function makeBackup620(){return {format:backupFormat620,version:1,appVersion:'6.4.29',createdAt:new Date().toISOString(),data:snapshotBackup620()};}
 function checkState620(s){
  ensure620(object620(s)&&object620(s.entries)&&object620(s.settings),'Arbeitszeitdaten oder Einstellungen fehlen.');const q=s.settings;
  ensure620(Object.hasOwn(regions,q.region)&&date620(q.account)&&q.account>='1900-01-01'&&q.account<=nowDay()&&nonneg620(q.weekly)&&q.weekly<=168&&Number.isFinite(q.opening),'Ungültige Grundeinstellungen.');
@@ -2141,12 +2141,19 @@ refreshSites643();markClean609('siteEdit6423');
 const haptic6428=(()=>{
  const patterns={tap:8,success:[16,35,16],error:[35,40,35]};
  const priorities={tap:1,success:2,error:3};
+ const key='arbeitszeit-haptic-enabled';
+ let enabled=true;
+ try{enabled=localStorage.getItem(key)!=='false'}catch{/* Default for unavailable storage. */}
  let activeUntil=-1,pending=null,timer=null;
- function available(){return typeof navigator.vibrate==='function'&&!document.hidden}
+ function supported(){return typeof navigator.vibrate==='function'}
+ function available(){return enabled&&supported()&&!document.hidden}
+ function cancel(){activeUntil=-1;pending=null;if(timer!==null){clearTimeout(timer);timer=null}}
+ function setEnabled(value){enabled=!!value;cancel();if(!enabled&&supported()){try{navigator.vibrate(0)}catch{}}try{localStorage.setItem(key,String(enabled));return true}catch{return false}}
+ function test(){if(!available())return false;cancel();try{return navigator.vibrate(patterns.success)===true}catch{return false}}
  function flush(){timer=null;const kind=pending;pending=null;if(!kind||!available()||performance.now()>activeUntil)return;try{navigator.vibrate(patterns[kind])}catch{/* Optional feedback must never interrupt the app. */}}
  function signal(kind){if(!available()||performance.now()>activeUntil)return;if(!pending||priorities[kind]>=priorities[pending])pending=kind;if(timer===null)timer=setTimeout(flush,0)}
  function activate(){activeUntil=performance.now()+1500}
- function control(event,selector){if(!event.isTrusted||!(event.target instanceof Element))return null;const el=event.target.closest(selector);return el&&!el.closest('[disabled],[aria-disabled="true"],[hidden],[inert]')?el:null}
+ function control(event,selector){if(!event.isTrusted||!(event.target instanceof Element))return null;const el=event.target.closest(selector);return el&&!el.closest('[disabled],[aria-disabled="true"],[hidden],[inert],[data-haptic-ignore]')?el:null}
  document.addEventListener('click',event=>{
   const el=control(event,'button, a[href], summary, [role="button"], [role="tab"], [role="switch"], [role="radio"], input[type="button"], input[type="submit"]');
   if(!el||event.button!==0||el.matches('input[type="checkbox"],input[type="radio"]'))return;
@@ -2161,8 +2168,8 @@ const haptic6428=(()=>{
  },true);
  document.addEventListener('submit',event=>{if(event.isTrusted)activate()},true);
  document.addEventListener('invalid',event=>{if(event.isTrusted&&performance.now()<=activeUntil)signal('error')},true);
- document.addEventListener('visibilitychange',()=>{if(document.hidden){activeUntil=-1;pending=null;if(timer!==null){clearTimeout(timer);timer=null}}});
- return {signal};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
+ return {signal,supported,setEnabled,test,get enabled(){return enabled}};
 })();
 // Keep the full existing save chain and its return value (including travel data).
 const saveBefore6428=save;save=function(...args){const result=saveBefore6428.apply(this,args);if(result===true)haptic6428.signal('success');else if(result===false)haptic6428.signal('error');return result};
@@ -2172,5 +2179,26 @@ const noticeBefore6428=notice603;notice603=function(message){
  if(/^(?:Bitte|Ungültig|Keine gültig)|fehlgeschlagen|nicht (?:gespeichert|zulässig|durchgeführt|möglich|gefunden|gelesen|länger|erlaubt)|darf nicht|konnte nicht|muss |besteht bereits|existiert bereits|außerhalb/i.test(text))haptic6428.signal('error');
  return noticeBefore6428.call(this,message);
 };
+
+// 6.4.29 – device-local haptics preference in the existing settings navigation.
+icons5.haptic6429='<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M5 8v8M2 10v4M19 8v8M22 10v4M11 18h2"/>';
+const hapticView6429=makeView5('morePage','hapticSettings6429');
+hapticView6429.dataset.navTitle='Haptisches Feedback';hapticView6429.classList.add('navPage6412','settings617');
+menuParents6412.hapticSettings6429=['morePage','category6412_4'];
+menuLink6412(views5.category6412_4.el.querySelector('.navlinks'),'Haptisches Feedback','haptic6429',()=>navigate5('morePage','hapticSettings6429'));
+const hapticCard6429=section617(hapticView6429,'Bedienung');
+const hapticHint6429=el640('p','settingsHint611');hapticHint6429.setAttribute('role','status');
+const hapticSwitch6429=switch617(hapticCard6429,'Haptisches Feedback','haptic6429',haptic6428.enabled,value=>{
+ const saved=haptic6428.setEnabled(value);syncHaptic6429();if(!saved)hapticHint6429.textContent+=' Die Einstellung konnte nicht dauerhaft gespeichert werden.';
+});
+hapticSwitch6429.id='hapticEnabled6429';hapticSwitch6429.setAttribute('aria-label','Haptisches Feedback');hapticSwitch6429.closest('label').dataset.hapticIgnore='';
+const hapticTest6429=link617(hapticCard6429,'Vibration testen','haptic6429',()=>{
+ hapticHint6429.textContent=haptic6428.test()?'Test ausgelöst. Ob die Vibration spürbar ist, hängt vom Gerät und seinen Einstellungen ab.':'Die Vibration konnte nicht ausgelöst werden. Prüfe die Geräte- und Browsereinstellungen.';
+});
+hapticTest6429.id='hapticTest6429';hapticTest6429.dataset.hapticIgnore='';
+hapticView6429.append(el640('p','settingsHint611','Vibration bei Bedienung und Bestätigungen. Diese Einstellung wird auf diesem Gerät gespeichert.'),hapticHint6429);
+function syncHaptic6429(){hapticSwitch6429.checked=haptic6428.enabled;hapticTest6429.disabled=!haptic6428.enabled||!haptic6428.supported();hapticHint6429.textContent=!haptic6428.supported()?'Dieser Browser unterstützt keine Vibration API (z. B. Safari auf dem iPhone). Visuelle Rückmeldungen bleiben erhalten.':!haptic6428.enabled?'Haptisches Feedback ist ausgeschaltet.':'Mit „Vibration testen“ kannst du die Rückmeldung ausprobieren.'}
+const navBefore6429=commitNav609;commitNav609=function(...args){const result=navBefore6429(...args);if(result&&sub5==='hapticSettings6429')syncHaptic6429();return result};
+syncHaptic6429();
 
 </script></html>
