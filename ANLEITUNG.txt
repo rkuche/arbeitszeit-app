@@ -1,2 +1,4 @@
-Version 6.0.1 – Erfassen / PWA-Update
+Version 6.4.28 – Haptisches Feedback
 Alle Dateien in das bestehende GitHub-Pages-Hauptverzeichnis hochladen. Keine App-Daten oder Safari-Websitedaten löschen. Nach Veröffentlichung App vollständig schließen und erneut öffnen; ggf. unter Mehr > App-Informationen nach Updates suchen. Die vorhandenen Arbeitszeitdaten und Designprofile bleiben unberührt.
+
+Haptik: kurze Rückmeldung für Navigation, Buttons und Auswahlfelder; unterschiedliche Muster für erfolgreiches Speichern und erkannte Fehler. Nur bei unterstützter Vibration API und tatsächlicher Bedienung. Kein Feedback beim Scrollen oder automatischen Aktualisieren. Safari/iOS unterstützt die Vibration API nicht; dort bleiben die bestehenden visuellen Rückmeldungen erhalten.
