@@ -1,7 +1,7 @@
-const CACHE='arbeitszeit-v6-4-29-haptic-settings';
-const BUILD='6.4.29-haptic-settings';
+const CACHE='arbeitszeit-v6-4-30-unified-controls';
+const BUILD='6.4.30-unified-controls';
 const INDEX=new URL('./index.html',self.registration.scope).href;
-const ASSETS=['./manifest.webmanifest','./icon-192.png?v=629','./icon-512.png?v=629'];
+const ASSETS=['./manifest.webmanifest','./icon-192.png?v=630','./icon-512.png?v=630'];
 async function isBuild(response){return response.ok&&(await response.clone().text()).includes('name="app-build" content="'+BUILD+'"');}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
