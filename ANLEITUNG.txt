@@ -1,4 +1,4 @@
-Version 6.4.31 – Schalterkorrektur & Arbeitszeitkontrolle
+Version 6.4.32 – Originale Stempelzeiten
 Alle Dateien in das bestehende GitHub-Pages-Hauptverzeichnis hochladen. Keine App-Daten oder Safari-Websitedaten löschen. Nach Veröffentlichung App vollständig schließen und erneut öffnen; ggf. unter Mehr > App-Informationen nach Updates suchen. Die vorhandenen Arbeitszeitdaten und Designprofile bleiben unberührt.
 
 Haptik: kurze Rückmeldung für Navigation, Buttons und Auswahlfelder; unterschiedliche Muster für erfolgreiches Speichern und erkannte Fehler. Nur bei unterstützter Vibration API und tatsächlicher Bedienung. Kein Feedback beim Scrollen oder automatischen Aktualisieren. Safari/iOS unterstützt die Vibration API nicht; dort bleiben die bestehenden visuellen Rückmeldungen erhalten.
@@ -8,3 +8,5 @@ Unter Mehr > Einstellungen > Haptisches Feedback lässt sich die Vibration dauer
 Neue app-eigene Auswahlansichten, Schalter und Listen für Arbeitsorte und Ausgaben; bestehende Formularwerte, Berechnungen und Sicherungsformate bleiben erhalten. Datumseingaben verwenden weiterhin den nativen Kalender.
 
 Schalter appweit vereinheitlicht und Arbeitszeitkontrolle übersichtlicher gestaltet. Rundungs- und Speicherlogik unverändert.
+
+Originale Einstempel- und Ausstempelzeiten werden bei gespeicherten Einträgen in den Kalender-Tagesaktionen und beim Bearbeiten des Eintrags sekundengenau in lokaler Gerätezeit angezeigt. Die Anzeige ist schreibgeschützt. Für manuell erfasste Einträge ohne Stempelzeiten erscheint ein entsprechender Hinweis. Speicher- und Rundungslogik bleiben unverändert.
