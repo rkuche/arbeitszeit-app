@@ -1,0 +1,7 @@
+Version 6.5.0 Beta 1 – Testumgebung
+
+Die Produktiv-App 6.4.34 bleibt im Hauptverzeichnis. Die Beta wird unter /beta/ desselben GitHub-Pages-Projekts veröffentlicht. Vor dem ersten Start der Beta die Produktiv-App online öffnen, unter Mehr > App-Informationen nach Updates suchen und neu laden, damit der aktualisierte produktive Service Worker aktiv ist. Die Beta erstmals online öffnen und separat zum Home-Bildschirm hinzufügen. Das orange BETA-Symbol, der App-Name und die Kennzeichnung im Header unterscheiden sie von der Produktiv-App.
+
+Die Beta nutzt ausschließlich az-beta:-Speicherschlüssel und Caches mit dem Präfix az-beta-cache-. Sie startet ohne Produktivdaten. Sicherungen können ausdrücklich in der Beta importiert werden, das JSON-Format bleibt kompatibel. Beta-Exporte tragen einen eigenen Dateinamen. Keine Beta-Sicherung versehentlich in der Produktiv-App wiederherstellen. Browser-Websitedaten nicht löschen: Beide Apps teilen weiterhin dieselbe Web-Origin; dies ist eine logische Trennung, keine Sicherheitsgrenze.
+
+Kurzbefehle müssen in der installierten Beta separat freigegeben und neu kopiert werden. Beta-Links werden aus der aktuellen Hosting-Adresse erzeugt. Die eigentliche Modularisierung folgt erst nach Freigabe eines weiteren Patches.
