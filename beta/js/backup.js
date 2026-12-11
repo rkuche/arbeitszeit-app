@@ -5,7 +5,7 @@ function download(name,data,type){let a=document.createElement('a'),u=URL.create
 
 function snapshotBackup620(){return {state,appearance:{design:design54,profiles:profiles54},widgets:prefs52,gestures:gesture609};}
 
-function makeBackup620(){return {format:backupFormat620,version:1,appVersion:'6.5.0-beta.4',createdAt:new Date().toISOString(),data:snapshotBackup620()};}
+function makeBackup620(){return {format:backupFormat620,version:1,appVersion:'6.5.0-beta.5',createdAt:new Date().toISOString(),data:snapshotBackup620()};}
 
 function checkState620(s){
  ensure620(object620(s)&&object620(s.entries)&&object620(s.settings),'Arbeitszeitdaten oder Einstellungen fehlen.');const q=s.settings;

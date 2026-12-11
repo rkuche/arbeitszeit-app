@@ -75,7 +75,7 @@ function syncPickers6425(p){for(const row of p.querySelectorAll('.pickRow6425,.p
 
 function picker6425(p,select,title,icon,optionIcons={}){const label=select.closest('label');label.classList.add('pickerSource6425');const row=el640('button','listRow617 pickRow6425');row.type='button';row.setAttribute('aria-label',title);row.setAttribute('aria-haspopup','true');label.after(row);
  row.sync6425=()=>{row.hidden=label.hidden;const text=select.selectedOptions[0]?.textContent||'Nicht ausgewählt';if(row.lastText6425===text)return;row.lastText6425=text;row.replaceChildren(iconLabel617(icon,title,text),el640('span','chevron617','›'));};
- row.onclick=()=>{if(p.classList.contains('pickOpen6425'))return;const host=p.parentElement,sub=el640('div','pickPage6425 settings617');sub.return6425={source:row,host,scroll:host===sheet52?host.scrollTop:window.scrollY};const head=el640('div','tripHead6423'),back=el640('button','','‹');back.type='button';back.setAttribute('aria-label','Zurück zur Fahrt');back.onclick=()=>closePicker6425(p);head.append(back,el640('h2','',title));sub.append(head);const list=section617(sub,'Auswählen');for(const opt of select.options){const b=el640('button','listRow617');b.type='button';b.disabled=opt.disabled;b.setAttribute('aria-label',opt.textContent);b.setAttribute('aria-pressed',String(opt.value===select.value));b.append(iconLabel617(optionIcons[opt.value]||icon,opt.textContent),el640('span','check617',opt.value===select.value?'✓':''));b.onclick=()=>{const value=opt.value;closePicker6425(p);if(select.value!==value){select.value=value;select.dispatchEvent(new Event('change',{bubbles:true}));}syncPickers6425(p);};list.append(b);}p.append(sub);p.classList.add('pickOpen6425');if(host===sheet52)host.scrollTop=0;else window.scrollTo(0,0);back.focus({preventScroll:true});};row.sync6425();return row;
+ row.onclick=()=>{if(p.classList.contains('pickOpen6425'))return;const host=p.parentElement,sub=el640('div','pickPage6425 settings617');sub.return6425={source:row,host,scroll:host===sheet52?host.scrollTop:window.scrollY};const head=el640('div','tripHead6423'),back=el640('button','','‹');back.type='button';back.setAttribute('aria-label','Zurück zur Fahrt');back.onclick=()=>closePicker6425(p);head.append(back,el640('h2','',title));sub.append(head);const list=section617(sub,'Auswählen');for(const opt of select.options){const b=choiceRow650(optionIcons[opt.value]||icon,opt.textContent,opt.value===select.value);b.disabled=opt.disabled;b.setAttribute('aria-label',opt.textContent);b.onclick=()=>{const value=opt.value;closePicker6425(p);if(select.value!==value){select.value=value;select.dispatchEvent(new Event('change',{bubbles:true}));}syncPickers6425(p);};list.append(b);}p.append(sub);p.classList.add('pickOpen6425');if(host===sheet52)host.scrollTop=0;else window.scrollTo(0,0);back.focus({preventScroll:true});};row.sync6425();return row;
 }
 
 function pickerSwitch6425(p,select,title,icon){const label=select.closest('label');label.classList.add('pickerSource6425');const apply=v=>{const next=v?'1':'0';if(select.value!==next){select.value=next;select.dispatchEvent(new Event('change',{bubbles:true}));}syncPickers6425(p)};const control=switch617(label.parentElement,title,icon,select.value==='1',apply),row=control.closest('label');control.oninput=()=>apply(control.checked);row.classList.add('pickSwitch6425');label.after(row);row.sync6425=()=>{row.hidden=label.hidden;control.checked=select.value==='1'};row.sync6425();}
@@ -106,3 +106,36 @@ function management6430(view,editor,list,extra,source,key,load,config){
 }
 
 function syncAttachment6430(){const name=eFile640.files[0]?.name||'Datei auswählen';if(filePick6430.lastName6430!==name){filePick6430.lastName6430=name;filePick6430.replaceChildren(el640('span','choiceValue6430',name),el640('span','chevron617','›'))}}
+
+
+// Beta 5: common form rows for the remaining static legacy forms. Do not recreate controls.
+function unifyForm650(group){
+ const card=azTemplates.element('components/settings-card.html');
+ group.classList.add(...card.classList,'uiForm650');
+ const icons={calcDate:'calendar',calcStart:'clock',calcB:'coffee602',calcL:'food602',calcExtra:'timer610',vacFrom:'calendar',vacTo:'calendar'};
+ for(const row of group.querySelectorAll(':scope > label')){
+  const control=row.querySelector('input,select');if(!control)continue;
+  const template=azTemplates.element(control.tagName==='SELECT'?'components/field-select.html':'components/field-input.html');
+  const title=[...row.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
+  const text=template.firstElementChild;text.className='fieldLabel6430 settingsLabel611';text.append(iconLabel617(icons[control.id]||'settings',title));
+  for(const node of [...row.childNodes])if(node.nodeType===Node.TEXT_NODE)node.remove();
+  row.prepend(text);row.classList.add(...template.classList,'settingsRow611');
+  if(control.type==='number'&&!control.inputMode)control.inputMode='numeric';
+ }
+}
+function applySharedDesign650(){
+ for(const group of document.querySelectorAll('[data-ui-form]'))unifyForm650(group);
+ // Common card geometry for existing form groups, without changing specialized layout or handlers.
+ for(const group of document.querySelectorAll('#settingsPage .settingsCard611,#exportPage .settingsCard611,#edit .entryGroup602,#timeAccount .accountForm610 .fields,.settings617 .group617,.card640'))group.classList.add('uiSurface650');
+ for(const group of document.querySelectorAll('[data-ui-result],#timeAccount .accountForm610 .preview,#edit #entry .preview'))group.classList.add('uiResult650');
+ controls6430.sync();syncTime52();
+}
+
+// The two existing choice flows now render the same template, with their own navigation retained.
+function choiceRow650(icon,title,selected){
+ const row=azTemplates.element('components/choice.html');
+ row.firstElementChild.replaceWith(iconLabel617(icon,title));
+ row.lastElementChild.textContent=selected?'✓':'';
+ row.setAttribute('aria-pressed',String(selected));
+ return row;
+}

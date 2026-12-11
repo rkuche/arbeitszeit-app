@@ -1,7 +1,7 @@
 'use strict';
 // All fragments are fetched before app.js binds any handlers. No server-side rendering or framework.
 (() => {
- const VERSION='650b4';
+ const VERSION='650b5';
  const files=[
   "pages/dashboard/overview.html",
   "pages/dashboard/week.html",
