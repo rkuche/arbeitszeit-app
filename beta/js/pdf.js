@@ -13,6 +13,39 @@ function addPdfReportActions650(parent,button){
  }
  button640(parent,'Bericht drucken',()=>withPdfReportMode650('print',()=>button.onclick()));
 }
+// Beta 7: compact tax report from the same existing report calculations.
+// This is an export view only; no stored data or calculation rules are changed.
+function taxSummaryPdf657(year){
+ const t=taxReport640(year),s=serviceReport643(year),body=el640('div');
+ const section=title=>body.append(el640('h3','',title));
+ const row=(label,value)=>line640(body,label,String(value));
+ const knownYear=+year>=2021&&+year<=2026;
+ section('Arbeitswege');
+ row('Arbeitstage mit Arbeitsweg (ohne Betriebswagen)',t.count);
+ row('Gefahrene Kilometer',num640(t.km)+' km');
+ if(t.home)row('Homeoffice-Tage (Dokumentation)',t.home);
+ row('Entfernungspauschale (Schätzung)',!knownYear?'Nicht berechnet':t.unknown?'Teilbetrag '+money640(t.allowance):money640(t.allowance));
+ section('Dienstfahrten · eigener Pkw');
+ row('Gefahrene Kilometer',num640(s.privateKm)+' km');
+ if(s.refund){row('Pauschaler Ansatz (Schätzung)',money640(s.gross));row('Erstattungen',money640(s.refund))}
+ row('Ansatz nach Erstattung',money640(s.net));
+ section('Weitere Ausgaben nach Erstattung');
+ const totals=new Map();for(const e of t.expenses)totals.set(e.category,(totals.get(e.category)||0)+e.cents-e.reimb);
+ for(const [category,amount] of totals)row(category,money640(amount));
+ row('Weitere Ausgaben gesamt',money640(t.net));
+ if(t.companyJourneys.length||s.company.length){
+  section('Betriebswagen · nur Dokumentation');
+  if(t.companyJourneys.length)row('Arbeitswege',t.companyJourneys.length+(t.companyJourneys.length===1?' Tag · ':' Tage · ')+num640(t.companyJourneys.reduce((n,r)=>n+r.km*r.legs,0))+' km');
+  if(s.company.length)row('Dienstfahrten',num640(s.companyKm)+' km');
+ }
+ section('Zusammenfassung');
+ if(knownYear&&!t.unknown)row('Rechnerische Gesamtsumme (vor Prüfung)',money640(t.allowance+s.net+t.net));
+ else row('Rechnerische Gesamtsumme','Nicht vollständig berechenbar');
+ const missing=[];if(t.unset)missing.push(t.unset+' Arbeitstage ohne Fahrtangabe');if(t.nonfirst)missing.push(t.nonfirst+' andere Tätigkeitsstätten');if(t.unknown)missing.push(t.unknown+' Fahrten mit ungeklärtem Ansatz');
+ if(missing.length)hint640(body,'Separat prüfen: '+missing.join(' · ')+'.');
+ hint640(body,'Nur dokumentierte Beträge. Pauschale: 2021–2026; Nicht-Pkw-Anteil maximal 4.500 € pro Jahr. Doppelansätze, Zuschüsse und Sonderfälle vor steuerlicher Verwendung prüfen. Kein Steuerbescheid. Einzelbuchungen in der Detailübersicht.');
+ return body;
+}
 function makeReportPdf650(title,body,created){
  const landscape=!!body.querySelector('table'),W=landscape?841.89:595.28,H=landscape?595.28:841.89;
  const margin=42,width=W-2*margin,bottom=H-47;

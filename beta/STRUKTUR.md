@@ -22,7 +22,7 @@ Neue Fragmente in `js/layout-loader.js` und `sw.js` eintragen. Bei einem neuen P
 
 ## Praxistest nach dem Update
 
-1. Beta online laden, unter App-Informationen Beta 6 prüfen und erst nach vollständiger Installation des Service Workers offline testen.
+1. Beta online laden, unter App-Informationen Beta 7 prüfen und erst nach vollständiger Installation des Service Workers offline testen.
 2. Startseite, Erfassung, Kalender, Zeitkonto, Mehr und Unterseiten öffnen. Schalter, Auswahlfelder, Zeit-/Datumsauswahl und Dialoge prüfen.
 3. Einstempeln, laufenden Beginn bearbeiten, ausstempeln, Kontrollfenster bearbeiten und speichern. Originalzeiten in den Tagesdetails prüfen.
 4. Urlaub, Sollzeiten, Fahrten, Ausgaben, Baustellen, Kostenstellen, Designprofile und Widgets mit Testdaten prüfen.
@@ -38,3 +38,7 @@ Hinweis: Beide Apps teilen weiterhin dieselbe Web-Origin. Speicherschlüssel und
 ## Beta 6 – PDF-Export
 
 `js/pdf.js` erzeugt lokale PDF-1.4-Dateien aus den vorhandenen Berichtsansichten. `printReport640()` ist der gemeinsame Einstieg; PDF-Download, optionales Datei-Teilen und Browserdruck nutzen dieselben Berichtsdaten. Die PDF-Ausgabe verwendet A4-Hochformat bzw. Querformat für Tabellen, wiederholte Tabellenüberschriften, automatische Seitenumbrüche und Seitenzahlen. Sie benötigt keine externe Bibliothek oder Netzwerkverbindung. Diagrammwerte werden textuell ausgegeben. Standardfonts mit WinAnsi; nicht unterstützte Zeichen werden als Unicode-Codepunkte kenntlich gemacht.
+
+## Beta 7 – kompakte Werbungskosten
+
+`taxSummaryPdf657(year)` in `js/pdf.js` verwendet die vorhandenen `taxReport640`- und `serviceReport643`-Berechnungen. `taxPdfFormat657` in `js/app.js` bestimmt den Umfang für Download, Teilen und Drucken. Die Detailausgabe und alle anderen Berichtstypen bleiben erhalten.
