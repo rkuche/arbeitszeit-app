@@ -1,0 +1,7 @@
+/* Farbgrundwerte und Dark Mode. Historische Reihenfolge beibehalten; dynamische Designprofile setzen weiterhin CSS-Variablen per JavaScript. */
+:root{color-scheme:light;--bg:#f3f5f8;--card:#fff;--text:#182536;--muted:#657387;--line:#dce2ea;--accent:#176b64}
+body.dark{color-scheme:dark;--bg:#101722;--card:#1c2635;--text:#e7edf5;--muted:#a9b7c9;--line:#354357;--accent:#62c9b5}
+:root{--bg:#eef2f7;--card:#fff;--accent:#176b64}
+body.dark{--bg:#111827;--card:#1d2939;--accent:#72d5bd}
+:root{--bg:#f2f2f7;--card:#ffffff;--text:#1c1c1e;--muted:#636366;--line:#d1d1d6;--accent:#0066d6;--hero:#007aff;--positive:#207a48;--nav:#ffffff;--shadow:0 8px 28px #00000012}
+body.dark{--bg:#000000;--card:#1c1c1e;--text:#f5f5f7;--muted:#aeaeb2;--line:#38383a;--accent:#64a9ff;--hero:#075ac0;--positive:#68d391;--nav:#242426;--shadow:0 8px 28px #0006}

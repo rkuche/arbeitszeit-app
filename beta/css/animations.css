@@ -1,0 +1,4 @@
+/* Unabhaengige Keyframes. Transitionen und Reduced-Motion-Regeln bleiben an ihrem bisherigen Platz in der Kaskade. */
+@keyframes enter52{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes dialogIn603{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
