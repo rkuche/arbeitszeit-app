@@ -15,20 +15,18 @@ function nextDialog603(){
  if(dialogActive603||!dialogQueue603.length)return;
  dialogActive603=true;
  const item=dialogQueue603.shift(), previous=document.activeElement;
- const dialog=document.createElement('dialog');dialog.id='dialog603';dialog.dataset.kind=item.kind;
- dialog.setAttribute('aria-labelledby','dialogTitle603');dialog.setAttribute('aria-describedby','dialogMessage603');
- const icon=document.createElement('div');icon.className='dialogIcon603';icon.setAttribute('aria-hidden','true');
+ const dialog=azTemplates.element('pages/dialogs/confirmation.html');dialog.dataset.kind=item.kind;
+ const icon=dialog.querySelector('.dialogIcon603');
  const paths={delete:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/>',warning:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/>',normal:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',success:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'};
  icon.innerHTML='<svg viewBox="0 0 24 24">'+(paths[item.kind]||paths.normal)+'</svg>';
- const title=document.createElement('h2');title.id='dialogTitle603';title.textContent=item.title;
- const message=document.createElement('p');message.id='dialogMessage603';message.textContent=item.message;
- const yes=document.createElement('button');yes.type='button';yes.className='dialogYes603';yes.textContent=item.action;
- dialog.append(icon,title,message,yes);
+ const title=dialog.querySelector('#dialogTitle603');title.textContent=item.title;
+ const message=dialog.querySelector('#dialogMessage603');message.textContent=item.message;
+ const yes=dialog.querySelector('.dialogYes603');yes.textContent=item.action;
  let accepted=false;
  const close=value=>{if(!dialog.open)return;accepted=value;dialog.close()};
  yes.onclick=()=>close(true);
  let initialFocus=yes;
- if(item.confirm){const no=document.createElement('button');no.type='button';no.className='dialogNo603';no.textContent='Abbrechen';no.onclick=()=>close(false);dialog.append(no);initialFocus=no;}
+ if(item.confirm){const no=azTemplates.element('pages/dialogs/cancel-action.html');no.onclick=()=>close(false);dialog.append(no);initialFocus=no;}
  dialog.addEventListener('cancel',event=>{event.preventDefault();close(false)});
  dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close(false)});
  dialog.addEventListener('close',()=>{dialog.remove();dialogActive603=false;if(previous?.isConnected&&previous.getClientRects().length)previous.focus({preventScroll:true});item.resolve(accepted);queueMicrotask(nextDialog603)},{once:true});
@@ -37,7 +35,7 @@ function nextDialog603(){
 
 function make52(tag,cls,txt){let x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
 
-function openSheet52(title){sheet52.replaceChildren();sheet52.append(make52('div','sheetHandle'));let head=make52('div','sheetHead'),h=make52('h2','',title);h.id='sheetTitle52';let close=make52('button','','Schließen');close.type='button';close.onclick=()=>sheet52.close();head.append(h,close);sheet52.append(head);if(!sheet52.open)sheet52.showModal();feedback52();return sheet52}
+function openSheet52(title){sheet52.replaceChildren(azTemplates.fragment('pages/dialogs/sheet.html'));const h=sheet52.querySelector('#sheetTitle52'),close=sheet52.querySelector('.sheetHead button');h.textContent=title;close.onclick=()=>sheet52.close();if(!sheet52.open)sheet52.showModal();feedback52();return sheet52}
 
 function syncTime52(){for(let [input,b] of timeButtons52){b.textContent=(input.value||'Auswählen')+(input.value?' Uhr':'');b.disabled=input.disabled;b.hidden=false}}
 
@@ -55,13 +53,13 @@ function timePicker52(input){
 
 function el640(tag,cls='',txt=''){return make52(tag,cls,txt)}
 
-function card640(parent,title){let c=el640('div','card640');if(title)c.append(el640('h3','',title));parent.append(c);return c}
+function card640(parent,title){const c=azTemplates.element('components/card.html'),h=c.firstElementChild;if(title)h.textContent=title;else h.remove();parent.append(c);return c}
 
-function field640(parent,label,id,type='text',opts=null){const row=el640('label','row640'),l=el640('span','',label),f=el640(opts?'select':'input');f.id=id;if(opts)for(const [v,t] of opts)f.add(new Option(t,v));else f.type=type;row.append(l,f);parent.append(row);return f}
+function field640(parent,label,id,type='text',opts=null){const row=azTemplates.element(opts?'components/field-select.html':'components/field-input.html'),l=row.firstElementChild,f=row.lastElementChild;l.textContent=label;f.id=id;if(opts)for(const [v,t] of opts)f.add(new Option(t,v));else f.type=type;parent.append(row);return f}
 
-function button640(parent,text,fn,primary=false){const b=el640('button',primary?'primary action640':'action640',text);b.type='button';b.onclick=fn;parent.append(b);return b}
+function button640(parent,text,fn,primary=false){const b=azTemplates.element('components/action.html');if(primary)b.className='primary action640';b.textContent=text;b.onclick=fn;parent.append(b);return b}
 
-function line640(parent,label,value){let r=el640('div','row640'),v=el640('strong','',value);r.append(el640('span','',label),v);parent.append(r);return v}
+function line640(parent,label,value){const r=azTemplates.element('components/value-row.html'),v=r.lastElementChild;r.firstElementChild.textContent=label;v.textContent=value;parent.append(r);return v}
 
 function hint640(parent,t){parent.append(el640('p','hint640',t))}
 
@@ -82,15 +80,15 @@ function picker6425(p,select,title,icon,optionIcons={}){const label=select.close
 
 function pickerSwitch6425(p,select,title,icon){const label=select.closest('label');label.classList.add('pickerSource6425');const apply=v=>{const next=v?'1':'0';if(select.value!==next){select.value=next;select.dispatchEvent(new Event('change',{bubbles:true}));}syncPickers6425(p)};const control=switch617(label.parentElement,title,icon,select.value==='1',apply),row=control.closest('label');control.oninput=()=>apply(control.checked);row.classList.add('pickSwitch6425');label.after(row);row.sync6425=()=>{row.hidden=label.hidden;control.checked=select.value==='1'};row.sync6425();}
 
-function section617(parent,title){const card=el640('div','settingsCard611 group617');if(title)card.append(el640('h3','sectionTitle617',title));parent.append(card);return card}
+function section617(parent,title){const card=azTemplates.element('components/settings-card.html'),h=card.firstElementChild;if(title)h.textContent=title;else h.remove();parent.append(card);return card}
 
-function iconLabel617(icon,title,sub=''){const label=el640('span','settingsLabel611 label617');label.innerHTML=icon5(icon);const words=el640('span','words617');words.append(el640('span','',title));if(sub)words.append(el640('small','',sub));label.append(words);return label}
+function iconLabel617(icon,title,sub=''){const label=azTemplates.element('components/icon-label.html'),words=label.firstElementChild;label.insertAdjacentHTML('afterbegin',icon5(icon));words.firstElementChild.textContent=title;if(sub)words.append(el640('small','',sub));return label}
 
-function link617(card,title,icon,action,detail='',sub=''){const b=el640('button','listRow617');b.type='button';b.append(iconLabel617(icon,title,sub));if(detail)b.append(el640('small','value617',detail));b.append(el640('span','chevron617','›'));b.onclick=action;card.append(b);return b}
+function link617(card,title,icon,action,detail='',sub=''){const b=azTemplates.element('components/list-link.html'),chevron=b.lastElementChild;b.prepend(iconLabel617(icon,title,sub));if(detail)chevron.before(el640('small','value617',detail));b.onclick=action;card.append(b);return b}
 
-function switch617(card,title,icon,checked,change){const row=el640('label','settingsRow611 switchRow617 designField54');const input=el640('input');input.type='checkbox';input.setAttribute('role','switch');input.checked=checked;input.onchange=()=>change(input.checked);row.append(iconLabel617(icon,title),input);card.append(row);return input}
+function switch617(card,title,icon,checked,change){const row=azTemplates.element('components/switch.html'),input=row.lastElementChild;input.checked=checked;input.onchange=()=>change(input.checked);row.prepend(iconLabel617(icon,title));card.append(row);return input}
 
-function choices617(card,values,current,change){const list=el640('div','choices617');card.append(list);for(const [v,title] of values){const b=el640('button','listRow617');b.type='button';b.setAttribute('aria-pressed',String(v===current));b.append(el640('span','choiceLabel617',title),el640('span','check617',v===current?'✓':''));b.onclick=()=>change(v);list.append(b)}return list}
+function choices617(card,values,current,change){const list=el640('div','choices617');card.append(list);for(const [v,title] of values){const b=azTemplates.element('components/choice.html');b.setAttribute('aria-pressed',String(v===current));b.firstElementChild.textContent=title;b.lastElementChild.textContent=v===current?'✓':'';b.onclick=()=>change(v);list.append(b)}return list}
 
 function management6430(view,editor,list,extra,source,key,load,config){
  view.classList.add('settings617');view.dataset.navTitle=config.title;view.classList.add('navPage6412');

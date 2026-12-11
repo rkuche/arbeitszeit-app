@@ -1,10 +1,72 @@
-const CACHE='az-beta-cache-6-5-0-beta3';
-const BUILD='6.5.0-beta.3';
+const CACHE='az-beta-cache-6-5-0-beta4';
+const BUILD='6.5.0-beta.4';
 const INDEX=new URL('./index.html',self.registration.scope).href;
 const CSS_ASSETS=['./css/themes.css?v=650b2','./css/style.css?v=650b2','./css/components.css?v=650b2','./css/animations.css?v=650b2'];
-const JS_ASSETS=['./js/storage.js?v=650b3', './js/calculations.js?v=650b3', './js/components.js?v=650b3', './js/navigation.js?v=650b3', './js/dashboard.js?v=650b3', './js/timeclock.js?v=650b3', './js/capture.js?v=650b3', './js/calendar.js?v=650b3', './js/timeaccount.js?v=650b3', './js/vacation.js?v=650b3', './js/travel.js?v=650b3', './js/settings.js?v=650b3', './js/themes.js?v=650b3', './js/backup.js?v=650b3', './js/shortcuts.js?v=650b3', './js/haptics.js?v=650b3', './js/pwa.js?v=650b3', './js/app.js?v=650b3'];
-const STATIC_URLS=new Set([...CSS_ASSETS,...JS_ASSETS].map(url=>new URL(url,self.registration.scope).href));
-const ASSETS=['./manifest.webmanifest','./icon-192.png?v=650b1','./icon-512.png?v=650b1',...CSS_ASSETS,...JS_ASSETS];
+const JS_ASSETS=['./js/storage.js?v=650b4', './js/calculations.js?v=650b4', './js/components.js?v=650b4', './js/navigation.js?v=650b4', './js/dashboard.js?v=650b4', './js/timeclock.js?v=650b4', './js/capture.js?v=650b4', './js/calendar.js?v=650b4', './js/timeaccount.js?v=650b4', './js/vacation.js?v=650b4', './js/travel.js?v=650b4', './js/settings.js?v=650b4', './js/themes.js?v=650b4', './js/backup.js?v=650b4', './js/shortcuts.js?v=650b4', './js/haptics.js?v=650b4', './js/pwa.js?v=650b4', './js/app.js?v=650b4'];
+const HTML_ASSETS=[
+  "./pages/dashboard/overview.html?v=650b4",
+  "./pages/dashboard/week.html?v=650b4",
+  "./pages/dashboard/finish.html?v=650b4",
+  "./pages/dashboard.html?v=650b4",
+  "./pages/calendar/month.html?v=650b4",
+  "./pages/calendar/plan.html?v=650b4",
+  "./pages/calendar/year.html?v=650b4",
+  "./pages/calendar/entries.html?v=650b4",
+  "./pages/calendar.html?v=650b4",
+  "./pages/capture/entry.html?v=650b4",
+  "./pages/capture.html?v=650b4",
+  "./pages/settings/general.html?v=650b4",
+  "./pages/settings/targets.html?v=650b4",
+  "./pages/settings/standard-fields.html?v=650b4",
+  "./pages/settings/vacation-fields.html?v=650b4",
+  "./pages/settings/standard.html?v=650b4",
+  "./pages/settings/shared-save.html?v=650b4",
+  "./pages/settings.html?v=650b4",
+  "./pages/settings/export.html?v=650b4",
+  "./pages/settings/export-action.html?v=650b4",
+  "./pages/settings/backup.html?v=650b4",
+  "./pages/settings/backup-hint.html?v=650b4",
+  "./pages/export.html?v=650b4",
+  "./pages/timeaccount/balance.html?v=650b4",
+  "./pages/timeaccount/transfer.html?v=650b4",
+  "./pages/timeaccount/manual.html?v=650b4",
+  "./pages/timeaccount/development.html?v=650b4",
+  "./pages/timeaccount/history.html?v=650b4",
+  "./pages/timeaccount.html?v=650b4",
+  "./pages/more.html?v=650b4",
+  "./components/header.html?v=650b4",
+  "./components/navigation.html?v=650b4",
+  "./components/app-shell.html?v=650b4",
+  "./pages/capture/quick.html?v=650b4",
+  "./pages/settings/about.html?v=650b4",
+  "./components/drawer.html?v=650b4",
+  "./pages/dashboard/punch-widget.html?v=650b4",
+  "./pages/capture/stamp.html?v=650b4",
+  "./pages/settings/appearance-preview.html?v=650b4",
+  "./pages/calendar/vacation.html?v=650b4",
+  "./pages/calendar/sickness.html?v=650b4",
+  "./pages/calendar/holidays.html?v=650b4",
+  "./pages/calendar/notes.html?v=650b4",
+  "./pages/settings/gestures.html?v=650b4",
+  "./pages/settings/haptics.html?v=650b4",
+  "./components/view.html?v=650b4",
+  "./components/card.html?v=650b4",
+  "./components/settings-card.html?v=650b4",
+  "./components/field-input.html?v=650b4",
+  "./components/field-select.html?v=650b4",
+  "./components/action.html?v=650b4",
+  "./components/value-row.html?v=650b4",
+  "./components/icon-label.html?v=650b4",
+  "./components/list-link.html?v=650b4",
+  "./components/switch.html?v=650b4",
+  "./components/choice.html?v=650b4",
+  "./pages/dialogs/sheet.html?v=650b4",
+  "./pages/dialogs/confirmation.html?v=650b4",
+  "./pages/dialogs/cancel-action.html?v=650b4"
+];
+const BOOT_ASSETS=['./js/layout-loader.js?v=650b4'];
+const STATIC_URLS=new Set([...CSS_ASSETS,...JS_ASSETS,...HTML_ASSETS,...BOOT_ASSETS].map(url=>new URL(url,self.registration.scope).href));
+const ASSETS=['./manifest.webmanifest','./icon-192.png?v=650b1','./icon-512.png?v=650b1',...CSS_ASSETS,...JS_ASSETS,...HTML_ASSETS,...BOOT_ASSETS];
 async function isBuild(response){return response.ok&&(await response.clone().text()).includes('name="app-build" content="'+BUILD+'"');}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);

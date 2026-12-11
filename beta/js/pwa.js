@@ -1,9 +1,9 @@
 'use strict';
 // Domain functions. Loaded before app.js to preserve the original declaration availability.
 
-function initPwaBeta3(){
+function initPwaBeta4(){
 (function(){
- const panel=make52('div','updatePanel601'), info=make52('p','','Build 6.5.0 Beta 3 · JavaScript modularisieren'), btn=make52('button','','Nach Updates suchen und neu laden');btn.type='button';panel.append(info,btn);about5.append(panel);
+ const panel=make52('div','updatePanel601'), info=make52('p','','Build 6.5.0 Beta 4 · Modulare Seiten und Komponenten'), btn=make52('button','','Nach Updates suchen und neu laden');btn.type='button';panel.append(info,btn);about5.append(panel);
  if(!('serviceWorker' in navigator)||!(location.protocol==='https:'||location.hostname==='localhost')){btn.disabled=true;info.textContent+=' · Update nur in der Online-App verfügbar';return;}
  const sw=navigator.serviceWorker;let reg, hadController=!!sw.controller, busy=false;
  sw.addEventListener('controllerchange',()=>{if(hadController)info.textContent='Update verfügbar. Speichere offene Eingaben und lade die App neu.';hadController=true;});

@@ -71,14 +71,14 @@ const groups5={dashboard:{label:'Start',icon:'home',items:[['dash','Dashboard','
 const views5={};
 const children5=id=>Array.from($(id).children);const heading5=(el,title)=>{let h=document.createElement('h2');h.textContent=title;el.prepend(h)};
 let a5=children5('dashboard');makeView5('dashboard','dash',a5.slice(0,4));makeView5('dashboard','week',[a5[4]]);makeView5('dashboard','finish',[a5[5]]);
-let b5=children5('overview');let month5=b5[0];month5.classList.add('sharedMonth');makeView5('overview','calendar',b5.slice(1,6));makeView5('overview','plan',[b5[6]]);makeView5('overview','year',[b5[7]]);makeView5('overview','entries',[b5[8]]);for(let [id,t] of [['vacation','Urlaubskonto'],['sickness','Krankheitstage'],['holidays','Feiertage'],['notes','Notizen']]){let v=makeView5('overview',id);heading5(v,t);let box=document.createElement('div');box.id='list5'+id;v.append(box)}
-let c5=children5('edit');makeView5('edit','entry',c5);let quick5=makeView5('edit','quick');heading5(quick5,'Schnelleingabe');quick5.innerHTML+='<p>Übernimm deine Standardzeiten oder öffne den heutigen Eintrag. Speichern erfolgt in der Erfassungsmaske.</p><div class="navlinks"><button id="quick5std">Standardzeiten für heute <span>›</span></button><button id="quick5today">Heutigen Eintrag öffnen <span>›</span></button></div>';$('quick5std').onclick=()=>$('quickStandard').click();$('quick5today').onclick=()=>$('quickToday').click();
+let b5=children5('overview');let month5=b5[0];month5.classList.add('sharedMonth');makeView5('overview','calendar',b5.slice(1,6));makeView5('overview','plan',[b5[6]]);makeView5('overview','year',[b5[7]]);makeView5('overview','entries',[b5[8]]);for(const id of ['vacation','sickness','holidays','notes']){const v=makeView5('overview',id);v.append(azTemplates.fragment('pages/calendar/'+id+'.html'))}
+let c5=children5('edit');makeView5('edit','entry',c5);let quick5=makeView5('edit','quick');heading5(quick5,'Schnelleingabe');quick5.innerHTML+=azTemplates.html("pages/capture/quick.html");$('quick5std').onclick=()=>$('quickStandard').click();$('quick5today').onclick=()=>$('quickToday').click();
 let d5=children5('timeAccount');makeView5('timeAccount','balance',d5.slice(0,4));makeView5('timeAccount','transfer',[d5[4]]);makeView5('timeAccount','manual',[d5[5]]);makeView5('timeAccount','development',[d5[6]]);makeView5('timeAccount','history',[d5[7]]);
 let e5=children5('settingsPage');makeView5('settingsPage','general',[e5[0],e5[1],e5[4]]);makeView5('settingsPage','targets',[e5[2]]);let std5=e5[3],vf5=std5.querySelector('.fields'),vacFields5=document.createElement('div');vacFields5.className='fields';Array.from(vf5.children).slice(4).forEach(n=>vacFields5.append(n));std5.querySelector('h2').textContent='Standardarbeitszeiten';makeView5('settingsPage','standard',[std5]);let vv5=makeView5('settingsPage','vacsettings',[vacFields5]);heading5(vv5,'Urlaubseinstellungen');e5[5].classList.add('sharedSave');$('settingsPage').append(e5[5]);
 let f5=children5('exportPage'),ex5=f5[1];let exp5=makeView5('exportPage','export',[f5[0],$('export')]);exp5.querySelector('h2').textContent='Excel-Export';let exportMonth5=document.createElement('input');exportMonth5.type='month';exportMonth5.value=$('month').value;let exportLabel5=document.createElement('label');exportLabel5.textContent='Exportmonat';exportLabel5.append(exportMonth5);exp5.insertBefore(exportLabel5,$('export'));exportMonth5.onchange=()=>{$('month').value=exportMonth5.value;render()};let backup5=makeView5('exportPage','backup',[$('backup'),$('restore'),$('file'),f5[2]]);heading5(backup5,'Datensicherung');ex5.remove();
-let g5=children5('morePage');makeView5('morePage','more',g5);let about5=makeView5('morePage','about');heading5(about5,'Arbeitszeit Beta 6.5.0 Beta 3 – JavaScript modularisieren');about5.innerHTML+='<p>Persönliches Arbeitszeitkonto · iOS Widget Edition</p><p>Alle Daten bleiben im Browser. Für die iPhone-Installation muss das PWA-Paket über HTTPS bereitgestellt werden. Eine Synchronisierung ist nicht enthalten.</p>';
+let g5=children5('morePage');makeView5('morePage','more',g5);let about5=makeView5('morePage','about');heading5(about5,'Arbeitszeit Beta 6.5.0 Beta 4 – Modulare Seiten und Komponenten');about5.innerHTML+=azTemplates.html("pages/settings/about.html");
 let header5=document.querySelector('header'),headTitle5=header5.querySelector('h1'),headSmall5=header5.querySelector('small'),actions5=document.createElement('div');actions5.className='headActions';actions5.append($('theme'));let menu5=document.createElement('button');menu5.id='menuToggle';menu5.textContent='☰ Menü';menu5.setAttribute('aria-expanded','false');menu5.setAttribute('aria-controls','drawer5');actions5.append(menu5);header5.append(actions5);
-let backdrop5=document.createElement('div');backdrop5.className='drawerBackdrop';let drawer5=document.createElement('aside');drawer5.id='drawer5';drawer5.className='drawer';drawer5.setAttribute('role','dialog');drawer5.setAttribute('aria-modal','true');drawer5.setAttribute('aria-labelledby','drawerTitle5');drawer5.inert=true;drawer5.innerHTML='<div class="drawerHead"><h2 id="drawerTitle5"></h2><button id="drawerClose5" aria-label="Menü schließen">×</button></div><div id="drawerList5" class="drawerList"></div>';document.body.append(backdrop5,drawer5);
+let backdrop5=document.createElement('div');backdrop5.className='drawerBackdrop';let drawer5=document.createElement('aside');drawer5.id='drawer5';drawer5.className='drawer';drawer5.setAttribute('role','dialog');drawer5.setAttribute('aria-modal','true');drawer5.setAttribute('aria-labelledby','drawerTitle5');drawer5.inert=true;drawer5.innerHTML=azTemplates.html("components/drawer.html");document.body.append(backdrop5,drawer5);
 let group5='dashboard',sub5='dash',open5=false;
 
 
@@ -99,7 +99,7 @@ const reduce52=matchMedia('(prefers-reduced-motion: reduce)');
 const dashboard52=views5.dash.el, title52=dashboard52.querySelector('h2'), config52=make52('div','widgetConfig'), customize52=make52('button','','Anpassen');customize52.type='button';title52.replaceWith(config52);config52.append(title52,customize52);
 const grid52=make52('div');grid52.id='widgetGrid';config52.after(grid52);
 const items52=[['dashTotal','Zeitguthaben','wallet'],['dashActual','Iststunden','clock'],['dashTarget','Sollstunden','clock'],['dashVacation','Verplanbarer Urlaub','calendar'],['dashSick','Krankheit','calendar']].map(([id,label,ic])=>{let el=$(id).parentElement;el.classList.add('widget');el.dataset.widget=id;let symbol=make52('span','widgetIcon');symbol.innerHTML=icon5(ic);el.prepend(symbol);return {id,label,el}});let oldStats52=dashboard52.querySelector('.stats');if(oldStats52)oldStats52.remove();
-const punchWidget541=make52('div','widget punchWidget541');punchWidget541.dataset.widget='punch541';punchWidget541.innerHTML='<div class="punchStatus541" id="punchStatus541" role="status" hidden></div><button type="button" class="primary" id="punchAction541"></button>';items52.push({id:'punch541',label:'Stempelfunktion',el:punchWidget541});
+const punchWidget541=make52('div','widget punchWidget541');punchWidget541.dataset.widget='punch541';punchWidget541.innerHTML=azTemplates.html("pages/dashboard/punch-widget.html");items52.push({id:'punch541',label:'Stempelfunktion',el:punchWidget541});
 const newWidgetIds615=['ccToday615','ccActive615','hints615','activeWork616'];
 for(const [id,label] of [['ccToday615','Kostenstellen heute'],['ccActive615','Aktive Kostenstelle mit Laufzeit'],['hints615','Intelligentes Hinweis-Widget'],['activeWork616','Aktive Arbeitszeit']]){const el=make52('div','widget dashWidget615');el.dataset.widget=id;el.hidden=true;items52.push({id,label,el})}
 const prefsKey52='az-beta:arbeitszeit-widget-layout-52';let prefs52={order:items52.map(x=>x.id),hidden:[...newWidgetIds615]};try{let p=JSON.parse(localStorage.getItem(prefsKey52)||'null');if(p&&Array.isArray(p.order)&&Array.isArray(p.hidden)){prefs52.order=[...new Set([...p.order.filter(id=>items52.some(x=>x.id===id)),...prefs52.order])];prefs52.hidden=[...new Set([...p.hidden.filter(id=>items52.some(x=>x.id===id)),...newWidgetIds615.filter(id=>!p.order.includes(id))])]}}catch{}
@@ -143,7 +143,7 @@ const renderBefore522=render;render=function(){renderBefore522();syncMonth522()}
 
 
 
-const stampBox53=make52('div','stamp53');stampBox53.innerHTML='<h3>Zeiterfassung stempeln</h3><p id="stampInfo53" role="status"></p><div class="quick"><button type="button" id="stampIn53">Einstempeln</button><button type="button" id="stampOut53">Ausstempeln</button></div><button type="button" id="stampCancel53">Stempelung verwerfen</button><small>Einstempeln: auf die nächste Viertelstunde aufrunden. Ausstempeln: auf die letzte Viertelstunde abrunden. Manuelle Eingabe bleibt minutengenau.</small>'; $('entry').before(stampBox53);
+const stampBox53=make52('div','stamp53');stampBox53.innerHTML=azTemplates.html("pages/capture/stamp.html"); $('entry').before(stampBox53);
 
 
 $('stampIn53').onclick=async()=>{if(state.punch53)return;const d=new Date(),r=roundPunch53(d),day=iso(r);if(state.entries[day]&&!await confirm603('Stempelung beginnen?','Für diesen Tag gibt es bereits einen Eintrag. Der alte Eintrag bleibt bis zum Speichern erhalten.','Einstempeln','normal'))return;state.punch53={day,in:d.toISOString()};ccStart648(state.punch53);if(!save()){delete state.punch53;return}fillPunch53();feedback52()};
@@ -172,7 +172,7 @@ const control54={};let status54,profileSelect54;
 
 
 designView54.append(make52('h2','','Erscheinungsbild'));status54=make52('p','');status54.setAttribute('role','status');designView54.append(status54);$('theme').classList.add('theme604');designView54.append($('theme'));
-let preview54=make52('div','designPreview54');preview54.innerHTML='<small>Live-Vorschau · Beispieldaten</small><h2>Guten Morgen</h2><div class="stats"><div class="stat"><small>Zeitguthaben</small><b class="positive">+25:30 h</b></div><div class="stat"><small>Resturlaub</small><b>12 Tage</b></div></div><button class="primary" type="button" disabled>Einstempeln</button>';designView54.append(preview54);
+let preview54=make52('div','designPreview54');preview54.innerHTML=azTemplates.html("pages/settings/appearance-preview.html");designView54.append(preview54);
 let p54=group54('Designprofile'),pg54=make52('div','designGrid54');p54.append(pg54);for(let [name,config] of presets54){let b=button54(pg54,name,()=>{design54=clean54({...defaults54,theme:'auto',...config});persist54()});b.style.borderTop='4px solid '+(config.accent||defaults54.accent)}
 let a54=group54('Farben und Hintergrund');field54(a54,'theme','Erscheinungsbild','select',[['auto','Automatisch'],['light','Hell'],['dark','Dunkel']]);for(let [k,t] of [['accent','Akzentfarbe'],['bgLight','Hintergrund hell'],['bgDark','Hintergrund dunkel'],['cardLight','Karten hell'],['cardDark','Karten dunkel'],['gradientLight','Verlaufsfarbe hell'],['gradientDark','Verlaufsfarbe dunkel']])color54(a54,k,t);field54(a54,'gradient','Farbverlauf verwenden','checkbox');
 let l54=group54('Layout und Schrift');field54(l54,'radius','Kartenrundung','range');field54(l54,'density','Abstände','select',[['compact','Kompakt'],['normal','Ausgewogen'],['large','Großzügig']]);field54(l54,'font','Schriftgröße','select',[['small','Klein'],['normal','Normal'],['large','Groß']]);field54(l54,'icons','Widget-Symbole anzeigen','checkbox');button54(l54,'Dashboard-Widgets anpassen',editWidgets52);
@@ -261,7 +261,7 @@ for(const [id,icon,group,title] of [['date','calendar',timeGroup602,'Datum'],['s
 noteTitle6.textContent='Notiz hinzufügen / bearbeiten';noteTitle6.insertAdjacentHTML('afterbegin',icon5('note'));
 
 // Update handling: only caches are changed; no application storage is removed.
-initPwaBeta3();
+initPwaBeta4();
 
 
 // 6.0.7 – reorganize calendar views and connect a range picker to the existing vacation form.
@@ -285,8 +285,8 @@ const gestureKey609='az-beta:arbeitszeit-gestures-609';
 let gesture609={...gestureDefaults609};try{const g=JSON.parse(localStorage.getItem(gestureKey609)||'null');for(const k of Object.keys(gesture609))if(typeof g?.[k]==='boolean')gesture609[k]=g[k]}catch{}
 const drawerClose609=$('drawerClose5');drawerClose609.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const handle609=make52('div','gestureHandle609');handle609.setAttribute('aria-hidden','true');drawer5.prepend(handle609);
-const gestureView609=makeView5('morePage','gestures609');heading5(gestureView609,'Gestensteuerung');
-const gestureSettings609=make52('div','gestureSettings609');gestureView609.append(gestureSettings609);
+const gestureView609=makeView5('morePage','gestures609');gestureView609.append(azTemplates.fragment('pages/settings/gestures.html'));
+const gestureSettings609=gestureView609.querySelector('.gestureSettings609');
 const gestureLabels609={back:['Zurück wischen','Vom linken Rand nach rechts'],forward:['Vorwärts wischen','Vom rechten Rand nach links'],close:['Nach unten wischen','Dialoge schließen'],open:['Nach oben wischen','Menüseite der Navigation öffnen'],month:['Kalender wischen','Links: nächster Monat · rechts: vorheriger Monat'],hold:['Lange drücken','Tagesaktionen im Monatskalender'],outside:['Außerhalb antippen','Geöffnete Dialoge schließen'],animation:['Animationen bei Gesten','Bewegung beim Öffnen und Wechseln']};
 
 for(const [k,[title,desc]] of Object.entries(gestureLabels609)){const label=make52('label'),text=make52('span','',title),check=make52('input');text.append(make52('small','',desc));check.type='checkbox';check.setAttribute('role','switch');check.setAttribute('aria-label',title);check.checked=gesture609[k];check.onchange=()=>{gesture609[k]=check.checked;try{localStorage.setItem(gestureKey609,JSON.stringify(gesture609))}catch{notice603('Gesteneinstellungen konnten nicht dauerhaft gespeichert werden.')}applyGestures609()};label.append(text,check);gestureSettings609.append(label)}
@@ -1191,7 +1191,7 @@ hapticView6429.dataset.navTitle='Haptisches Feedback';hapticView6429.classList.a
 menuParents6412.hapticSettings6429=['morePage','category6412_4'];
 menuLink6412(views5.category6412_4.el.querySelector('.navlinks'),'Haptisches Feedback','haptic6429',()=>navigate5('morePage','hapticSettings6429'));
 const hapticCard6429=section617(hapticView6429,'Bedienung');
-const hapticHint6429=el640('p','settingsHint611');hapticHint6429.setAttribute('role','status');
+const hapticText6429=azTemplates.fragment('pages/settings/haptics.html'),hapticHint6429=hapticText6429.querySelector('[role=status]');
 const hapticSwitch6429=switch617(hapticCard6429,'Haptisches Feedback','haptic6429',haptic6428.enabled,value=>{
  const saved=haptic6428.setEnabled(value);syncHaptic6429();if(!saved)hapticHint6429.textContent+=' Die Einstellung konnte nicht dauerhaft gespeichert werden.';
 });
@@ -1200,7 +1200,7 @@ const hapticTest6429=link617(hapticCard6429,'Vibration testen','haptic6429',()=>
  hapticHint6429.textContent=haptic6428.test()?'Test ausgelöst. Ob die Vibration spürbar ist, hängt vom Gerät und seinen Einstellungen ab.':'Die Vibration konnte nicht ausgelöst werden. Prüfe die Geräte- und Browsereinstellungen.';
 });
 hapticTest6429.id='hapticTest6429';hapticTest6429.dataset.hapticIgnore='';
-hapticView6429.append(el640('p','settingsHint611','Vibration bei Bedienung und Bestätigungen. Diese Einstellung wird auf diesem Gerät gespeichert.'),hapticHint6429);
+hapticView6429.append(hapticText6429);
 
 const navBefore6429=commitNav609;commitNav609=function(...args){const result=navBefore6429(...args);if(result&&sub5==='hapticSettings6429')syncHaptic6429();return result};
 syncHaptic6429();

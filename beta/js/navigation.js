@@ -3,7 +3,7 @@
 
 function page(id){for(const el of document.querySelectorAll('main>section'))el.hidden=el.id!==id;for(const el of document.querySelectorAll('nav button')){el.classList.toggle('active',el.dataset.page===id);el.setAttribute('aria-current',el.dataset.page===id?'page':'false')}window.scrollTo(0,0)}
 
-function makeView5(section,id,nodes=[]){let el=document.createElement('div');el.className='subview';el.dataset.view=id;el.hidden=true;$(section).append(el);nodes.forEach(n=>el.append(n));views5[id]={el,section};return el}
+function makeView5(section,id,nodes=[]){let el=azTemplates.element('components/view.html');el.dataset.view=id;$(section).append(el);nodes.forEach(n=>el.append(n));views5[id]={el,section};return el}
 
 function toggle5(open,focus=true){if(open)space6();open5=open;drawer5.classList.toggle('open',open);backdrop5.classList.toggle('open',open);document.body.classList.toggle('drawerOpen',open);drawer5.inert=!open;document.querySelector('main').inert=open;document.querySelector('nav').inert=open;menu5.setAttribute('aria-expanded',String(open));if(focus)(open?$('drawerClose5'):menu5).focus({preventScroll:true});if(open)drawer5.scrollTop=0}
 
