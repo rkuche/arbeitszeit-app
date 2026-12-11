@@ -1,4 +1,4 @@
-Version 6.4.33 – Laufende Stempelung bearbeiten
+Version 6.4.34 – Stempelbearbeitung im App-Design
 Alle Dateien in das bestehende GitHub-Pages-Hauptverzeichnis hochladen. Keine App-Daten oder Safari-Websitedaten löschen. Nach Veröffentlichung App vollständig schließen und erneut öffnen; ggf. unter Mehr > App-Informationen nach Updates suchen. Die vorhandenen Arbeitszeitdaten und Designprofile bleiben unberührt.
 
 Haptik: kurze Rückmeldung für Navigation, Buttons und Auswahlfelder; unterschiedliche Muster für erfolgreiches Speichern und erkannte Fehler. Nur bei unterstützter Vibration API und tatsächlicher Bedienung. Kein Feedback beim Scrollen oder automatischen Aktualisieren. Safari/iOS unterstützt die Vibration API nicht; dort bleiben die bestehenden visuellen Rückmeldungen erhalten.
@@ -11,4 +11,4 @@ Schalter appweit vereinheitlicht und Arbeitszeitkontrolle übersichtlicher gesta
 
 Originale Einstempel- und Ausstempelzeiten werden bei gespeicherten Einträgen in den Kalender-Tagesaktionen und beim Bearbeiten des Eintrags sekundengenau in lokaler Gerätezeit angezeigt. Die Anzeige ist schreibgeschützt. Für manuell erfasste Einträge ohne Stempelzeiten erscheint ein entsprechender Hinweis. Speicher- und Rundungslogik bleiben unverändert.
 
-Laufende Stempelungen: Auf der Startseite oder bei Erfassen „Stempelung bearbeiten“ öffnen. Arbeitsbeginn minutengenau ändern und speichern. Nach dem Ausstempeln kann in der Arbeitszeitkontrolle auch das Ende (einschließlich Folgetag) korrigiert werden. Die originalen Stempelzeitpunkte bleiben erhalten; korrigierte Grenzen werden bei der Live-Anzeige und beim Abschluss berücksichtigt. „Auf gerundete Stempelzeit zurücksetzen“ entfernt die Korrekturen.
+Laufende Stempelungen: Auf der Startseite oder bei Erfassen auf den Stift direkt neben „Eingestempelt“ tippen. Die Bearbeitung öffnet sich erst dann und verwendet die app-eigene Uhrzeitauswahl. Arbeitsbeginn minutengenau ändern und speichern. Nach dem Ausstempeln kann in der Arbeitszeitkontrolle auch das Ende (einschließlich Folgetag) korrigiert werden. Die originalen Stempelzeitpunkte bleiben erhalten; korrigierte Grenzen werden bei der Live-Anzeige und beim Abschluss berücksichtigt. „Auf gerundete Stempelzeit zurücksetzen“ entfernt die Korrekturen.
