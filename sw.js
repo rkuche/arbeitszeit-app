@@ -1,7 +1,7 @@
-const CACHE='arbeitszeit-v6-4-32-original-stamps';
-const BUILD='6.4.32-original-stamps';
+const CACHE='arbeitszeit-v6-4-33-edit-active-stamps';
+const BUILD='6.4.33-edit-active-stamps';
 const INDEX=new URL('./index.html',self.registration.scope).href;
-const ASSETS=['./manifest.webmanifest','./icon-192.png?v=632','./icon-512.png?v=632'];
+const ASSETS=['./manifest.webmanifest','./icon-192.png?v=633','./icon-512.png?v=633'];
 async function isBuild(response){return response.ok&&(await response.clone().text()).includes('name="app-build" content="'+BUILD+'"');}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
