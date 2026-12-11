@@ -22,7 +22,7 @@ Neue Fragmente in `js/layout-loader.js` und `sw.js` eintragen. Bei einem neuen P
 
 ## Praxistest nach dem Update
 
-1. Beta online laden, unter App-Informationen Beta 5 prüfen und erst nach vollständiger Installation des Service Workers offline testen.
+1. Beta online laden, unter App-Informationen Beta 6 prüfen und erst nach vollständiger Installation des Service Workers offline testen.
 2. Startseite, Erfassung, Kalender, Zeitkonto, Mehr und Unterseiten öffnen. Schalter, Auswahlfelder, Zeit-/Datumsauswahl und Dialoge prüfen.
 3. Einstempeln, laufenden Beginn bearbeiten, ausstempeln, Kontrollfenster bearbeiten und speichern. Originalzeiten in den Tagesdetails prüfen.
 4. Urlaub, Sollzeiten, Fahrten, Ausgaben, Baustellen, Kostenstellen, Designprofile und Widgets mit Testdaten prüfen.
@@ -34,3 +34,7 @@ Hinweis: Beide Apps teilen weiterhin dieselbe Web-Origin. Speicherschlüssel und
 ## Beta 5 – gemeinsame Formular- und Ergebnisdarstellung
 
 `unifyForm650()` nutzt die bestehenden Karten-/Feldvorlagen und belässt die Originalfelder im DOM. `applySharedDesign650()` verbindet die restlichen statischen Formulargruppen (Feierabendrechner, Urlaubsplanung) mit den gemeinsamen Formularzeilen. Die CSS-Klassen `uiForm650`, `uiSurface650`, `uiResult650` verwenden die Designprofilvariablen. Uhrzeit- und Auswahlfelder benutzen weiterhin `timePicker52()` und `controls6430`; Datumsfelder bleiben native Datumseingaben. Spezialisierte Ansichten und historische Regeln bleiben erhalten, bis sie einzeln auf Abhängigkeiten geprüft wurden.
+
+## Beta 6 – PDF-Export
+
+`js/pdf.js` erzeugt lokale PDF-1.4-Dateien aus den vorhandenen Berichtsansichten. `printReport640()` ist der gemeinsame Einstieg; PDF-Download, optionales Datei-Teilen und Browserdruck nutzen dieselben Berichtsdaten. Die PDF-Ausgabe verwendet A4-Hochformat bzw. Querformat für Tabellen, wiederholte Tabellenüberschriften, automatische Seitenumbrüche und Seitenzahlen. Sie benötigt keine externe Bibliothek oder Netzwerkverbindung. Diagrammwerte werden textuell ausgegeben. Standardfonts mit WinAnsi; nicht unterstützte Zeichen werden als Unicode-Codepunkte kenntlich gemacht.
