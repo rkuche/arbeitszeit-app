@@ -22,7 +22,7 @@ Neue Fragmente in `js/layout-loader.js` und `sw.js` eintragen. Bei einem neuen P
 
 ## Praxistest nach dem Update
 
-1. Beta online laden, unter App-Informationen Beta 7 prüfen und erst nach vollständiger Installation des Service Workers offline testen.
+1. Beta online laden, unter App-Informationen Beta 8 prüfen und erst nach vollständiger Installation des Service Workers offline testen.
 2. Startseite, Erfassung, Kalender, Zeitkonto, Mehr und Unterseiten öffnen. Schalter, Auswahlfelder, Zeit-/Datumsauswahl und Dialoge prüfen.
 3. Einstempeln, laufenden Beginn bearbeiten, ausstempeln, Kontrollfenster bearbeiten und speichern. Originalzeiten in den Tagesdetails prüfen.
 4. Urlaub, Sollzeiten, Fahrten, Ausgaben, Baustellen, Kostenstellen, Designprofile und Widgets mit Testdaten prüfen.
@@ -42,3 +42,7 @@ Hinweis: Beide Apps teilen weiterhin dieselbe Web-Origin. Speicherschlüssel und
 ## Beta 7 – kompakte Werbungskosten
 
 `taxSummaryPdf657(year)` in `js/pdf.js` verwendet die vorhandenen `taxReport640`- und `serviceReport643`-Berechnungen. `taxPdfFormat657` in `js/app.js` bestimmt den Umfang für Download, Teilen und Drucken. Die Detailausgabe und alle anderen Berichtstypen bleiben erhalten.
+
+## Beta 8 – Bedienung & Navigation
+
+`mountPunchReview658` nutzt weiterhin die bestehende Speichertransaktion, inklusive Fahrten und Kostenstellen. Die Originalstempel bleiben erhalten. Zusätzliche Pausenintervalle werden als Minuten in das bestehende Datenmodell übernommen. `renderHistory658` gruppiert bestehende Zeitkontobuchungen nach Datum; der CSV-Export bleibt unverändert.

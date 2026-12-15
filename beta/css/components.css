@@ -581,3 +581,54 @@ body #timeAccount .accountForm610 .uiSurface650 > label:not(.accountNote610):not
 body .uiForm650 .label617 svg,body .uiSurface650 .settingsLabel611 svg,body .uiSurface650 .accountLabel610 svg{width:20px;height:20px;}
 body #timeAccount .accountForm610 .uiResult650 > strong:not(.accountNext610),body [data-ui-result=finish] > strong{font-size:clamp(22px,6vw,32px);line-height:1.2;font-variant-numeric:tabular-nums;}
 @media(max-width:350px){body .uiForm650 > label.row640,body #settingsPage .uiSurface650 .settingsRow611,body #exportPage .uiSurface650 .settingsRow611,body #timeAccount .accountForm610 .uiSurface650 > label:not(.accountNote610):not([hidden]){gap:5px;}}
+
+/* Beta 8: the existing theme/profile tokens also govern the new layouts. */
+.sheet52 .monthPicker658{display:grid;gap:12px;width:100%;max-width:420px;margin:0 auto;min-width:0}
+.sheet52 .monthYear658{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;gap:6px}
+.sheet52 .monthYear658 button{font-size:1.6em;color:var(--accent);border:0;background:transparent;padding:0;min-height:44px;margin:0}
+.sheet52 .monthGrid658{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sheet52 .monthGrid658 button{min-width:0;min-height:48px;margin:0;padding:6px 2px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:calc(var(--54-radius,20px)*.65);box-shadow:none}
+.sheet52 .monthGrid658 button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent);font-weight:600}
+.sheet52 .monthPicker658 .action640{margin:0;color:var(--accent)}
+/* Choice controls replace selects: constrain them like the original fields, not full-width. */
+body #timeAccount .subview,body #timeAccount .sub,body #timeAccount .accountForm610{min-width:0;max-width:100%;box-sizing:border-box}
+body #timeAccount .subview>.sub:has(.accountForm610){padding:0;background:transparent;box-shadow:none;border:0}
+body #timeAccount .accountForm610 .fields>label:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;padding:4px 0}
+body #timeAccount .accountForm610 .fields>label.accountNote610:not([hidden]){display:flex;flex-direction:column;align-items:stretch}
+body #timeAccount .accountForm610 .fields>label>:is(input,select,button.choice6430,textarea){width:100%;max-width:100%;min-width:0;margin:0;box-sizing:border-box}
+body #timeAccount .accountForm610 .fields>label>button.choice6430{border:0;background:transparent;color:var(--accent);box-shadow:none;padding:6px 2px;justify-content:flex-end;text-align:right;font-size:16px}
+body #timeAccount .accountForm610 .fields>label>button.choice6430 .choiceValue6430{overflow-wrap:anywhere;white-space:normal}
+body #timeAccount .accountForm610 .fields>label>select.source6430{display:none!important}
+body #timeAccount .accountForm610 .fields>label>input[type=date]{max-width:100%;width:100%;min-inline-size:0}
+body #timeAccount .accountForm610 .fields>label.accountNote610 textarea{flex:none}
+body #timeAccount .accountForm610 .save,body #timeAccount #fullComp{width:100%;box-sizing:border-box;white-space:normal}
+body #timeAccount .accountHistory610{min-width:0;box-sizing:border-box}
+#ledgerRows .ledgerDay658{padding:0;margin:12px 0 0;border:0;background:transparent;box-shadow:none;min-width:0}
+#ledgerRows .ledgerDay658 h4{margin:8px 0 2px;color:var(--muted);font-size:.77em;font-weight:600}
+#ledgerRows .ledgerItem658{border-bottom:1px solid var(--line);min-width:0;margin:0;padding:0}
+#ledgerRows .ledgerItem658:last-child{border:0}
+#ledgerRows .ledgerItem658 summary{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:8px;align-items:center;min-height:44px;padding:4px 0;list-style:none;cursor:pointer;font-size:.88em}
+#ledgerRows .ledgerItem658 summary::-webkit-details-marker{display:none}
+#ledgerRows .ledgerItem658 summary span:first-child{min-width:0;overflow-wrap:anywhere}
+#ledgerRows .ledgerItem658 summary strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+#ledgerRows .ledgerChevron658{color:var(--muted);font-size:1.2em;justify-self:end}
+#ledgerRows .ledgerItem658[open] .ledgerChevron658{transform:rotate(90deg)}
+#ledgerRows .ledgerDetail658{padding:0 0 8px;min-width:0;overflow-wrap:anywhere}
+#ledgerRows .ledgerDetail658 p{margin:4px 0;color:var(--muted);font-size:.85em}
+#ledgerRows .ledgerDetail658 button{min-height:44px;margin:4px 0 0;width:100%}
+#morePage .moreGrouped658>h3{margin:14px 4px 5px;color:var(--muted);font-size:.78em;text-transform:uppercase;letter-spacing:.04em}
+#morePage .moreGrouped658>.navlinks{margin:0 0 12px}
+.sheet52 .punchDay658,.sheet52 .punchPauses658,.sheet52 .punchTotals658{min-width:0;max-width:100%;box-sizing:border-box}
+.sheet52 .punchDay658 .settingsCard611,.sheet52 .punchPauses658 .settingsCard611,.sheet52 .punchTotals658{padding:8px 12px;background:var(--card);border-radius:var(--54-radius,20px);margin:0 0 8px}
+.sheet52 .punchDay658 .punchRow6434{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;min-height:48px}
+.sheet52 .punchDay658 input,.sheet52 .pauseInterval658 input{width:100%;max-width:100%;min-width:0;min-height:44px;box-sizing:border-box;font-size:16px;padding:4px;text-align:right}
+.sheet52 .punchOriginal658{padding:4px 8px;color:var(--muted);font-size:.86em}
+.sheet52 .punchOriginal658 summary{min-height:44px;cursor:pointer;padding:10px 0}
+.sheet52 .pauseInterval658{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;border-bottom:1px solid var(--line);padding:8px 0;min-width:0}
+.sheet52 .pauseInterval658 label{min-width:0;margin:0}
+.sheet52 .pauseInterval658 button{grid-column:1/-1;min-height:44px;margin:0;background:transparent;color:var(--54-negative,var(--text))}
+.sheet52 .punchTotals658 .punchRow6434{min-height:40px}
+.sheet52 .punchDay658 .punchRow6434 .timeButton52{width:100%;min-width:0;min-height:44px;margin:0;padding:4px 2px;background:transparent;border:0;box-shadow:none;text-align:right;color:var(--accent);font:inherit}
+.sheet52 .punchDay658 .punchRow6434 .timeButton52::after{content:' ›';color:var(--muted)}
+.sheet52 .punchDay658 .inlineTime6412{min-width:0;margin:0 0 8px}
+.sheet52 .punchDay658 .inlineTime6412 .fields{grid-template-columns:repeat(2,minmax(0,1fr))}

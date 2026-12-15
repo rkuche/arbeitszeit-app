@@ -25,7 +25,7 @@ function fillPunch53(){const p=state.punch53;if(!p)return;syncPunchCalc6433(p);l
 
 function updatePunch541(){const p=state.punch53,b=$('punchAction541'),info=$('punchStatus541');info.hidden=!p;info.replaceChildren();if(p){let title=make52('p','',p.out?'Ausgestempelt · Eintrag noch offen':'● Eingestempelt');title.style.color='var(--54-positive)';info.append(title);for(let [label,value] of [['Tatsächlicher Beginn',p.in],['Tatsächliches Ende',p.out]]){if(!value)continue;let d=new Date(value),end=label==='Tatsächliches Ende',r=end?punchEnd6433(p):punchBegin6433(p);info.append(make52('p','',label+': '+time(d)+' Uhr · '+((end?p.end6433:p.begin6433)?'korrigiert ':'gerundet ')+time(r)+' Uhr'+(iso(d)!==iso(r)?' ('+iso(r)+')':'')))}}b.replaceChildren();let symbol=make52('span');symbol.innerHTML=p&&!p.out?'<svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m12-9h5v18h-5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 17l5-5-5-5m5 5H2m12-9h6v18h-6"/></svg>';b.append(symbol,document.createTextNode(p?(p.out?'Stempelung abschließen':'Ausstempeln'):'Einstempeln'));}
 
-function reviewPunch541(){if(!state.punch53?.out)return;fillPunch53();openSheet52('Arbeitszeit kontrollieren');const form=make52('div','punchReview541');const fields=['breakfast','lunch','extra','note'];const labels=['Frühstückspause','Mittagspause','Weitere Pause (Min.)','Notiz'];let controls={};for(let i=0;i<fields.length;i++){let k=fields[i],l=make52('label','',labels[i]),src=$(k),c=src.cloneNode(true);c.removeAttribute('id');c.removeAttribute('name');c.classList.remove('source6430');c.removeAttribute('aria-hidden');c.removeAttribute('tabindex');c.disabled=false;c.hidden=false;c.value=src.value;controls[k]=c;l.append(c);form.append(l)}let summary=make52('div','punchSummary541');summary.setAttribute('role','status');function recalc(){let p=state.punch53;if(!p?.out)return;let b=punchBegin6433(p),e=punchEnd6433(p);if(!punchRange6433(p)){summary.textContent='Keine gültige Arbeitszeit. Bitte Arbeitsbeginn oder Arbeitsende korrigieren.';return}let pause=['breakfast','lunch','extra'].reduce((n,k)=>n+Number(controls[k].value),0);let duration=mins(time(e))-mins(time(b));if(duration<0)duration+=1440;let net=Math.max(0,duration-pause);summary.textContent='Beginn: '+time(b)+' Uhr · Ende: '+time(e)+' Uhr\nPause: '+pause+' Min.\nNetto: '+fmt(net)+' · Tagessaldo: '+signed(net-target(p.day));}for(let c of Object.values(controls))c.addEventListener('input',recalc);sheet52.append(form,summary);recalc();let done=make52('button','primary save','Eintrag speichern');done.type='button';done.disabled=!punchEndValue623(state.punch53);done.onclick=()=>{let p=state.punch53;if(!p?.out)return;if(!Object.values(controls).every(c=>c.reportValidity()))return;for(let k of fields)$(k).value=controls[k].value;updateBreak();submitEntry625();};let manual=make52('button','','Manuell bearbeiten');manual.type='button';manual.onclick=()=>{const day=state.punch53?.day;if(!day)return;const vals=Object.fromEntries(fields.map(k=>[k,controls[k].value]));sheet52.close();markClean609('entry');openEntry625(day,'live',()=>{for(let k of fields)$(k).value=vals[k];updateBreak();if(ccReview648)ccEntry648.set(ccReview648.draft())})};sheet52.append(done,manual);}
+function reviewPunch541(){if(!state.punch53?.out)return;fillPunch53();openSheet52('Arbeitszeit kontrollieren');const form=make52('div','punchReview541');const fields=['breakfast','lunch','extra','note'];const labels=['Frühstückspause','Mittagspause','Weitere Pause (Min.)','Notiz'];let controls={};for(let i=0;i<fields.length;i++){let k=fields[i],l=make52('label','',labels[i]),src=$(k),c=src.cloneNode(true);c.removeAttribute('id');c.removeAttribute('name');c.classList.remove('source6430');c.removeAttribute('aria-hidden');c.removeAttribute('tabindex');c.disabled=false;c.hidden=false;c.value=src.value;controls[k]=c;l.append(c);form.append(l)}let summary=make52('div','punchSummary541');summary.setAttribute('role','status');function recalc(){let p=state.punch53;if(!p?.out)return;const range=punchReviewRange658(p);if(!range.end){summary.textContent='Keine gültige Arbeitszeit. Bitte Arbeitsbeginn oder Arbeitsende korrigieren.';return}let pause=['breakfast','lunch','extra'].reduce((n,k)=>n+Number(controls[k].value),0);let duration=range.duration;let net=Math.max(0,duration-pause);summary.textContent='Beginn: '+range.begin+' Uhr · Ende: '+range.end+' Uhr\nPause: '+pause+' Min.\nNetto: '+fmt(net)+' · Tagessaldo: '+signed(net-target(p.day));}for(let c of Object.values(controls))c.addEventListener('input',recalc);sheet52.append(form,summary);recalc();let done=make52('button','primary save','Eintrag speichern');done.type='button';done.disabled=!punchEndValue623(state.punch53);done.onclick=()=>{let p=state.punch53;if(!p?.out)return;if(!Object.values(controls).every(c=>c.reportValidity()))return;for(let k of fields)$(k).value=controls[k].value;updateBreak();submitEntry625();};let manual=make52('button','','Manuell bearbeiten');manual.type='button';manual.onclick=()=>{const day=state.punch53?.day;if(!day)return;const vals=Object.fromEntries(fields.map(k=>[k,controls[k].value])),range=punchReviewRange658(state.punch53);sheet52.close();markClean609('entry');openEntry625(day,'live',()=>{for(let k of fields)$(k).value=vals[k];$('begin').value=range.begin;$('end').value=range.end;updateBreak();syncTime52();if(ccReview648)ccEntry648.set(ccReview648.draft())})};sheet52.append(done,manual);}
 
 function originalStamp6432(value,day){
  if(typeof value!=='string'||!Number.isFinite(Date.parse(value)))return null;
@@ -115,8 +115,78 @@ function punchEditor6433(p,review=false){
  reset.onclick=()=>commit(undefined,undefined);return box;
 }
 
-function openPunchEdit6433(){const p=state.punch53;if(!p)return;openSheet52('Stempelung bearbeiten');sheet52.append(punchEditor6433(p));}
+function openPunchEdit6433(){const p=state.punch53;if(!p)return;if(p.out)return reviewPunch541();openSheet52('Stempelung bearbeiten');sheet52.append(punchEditor6433(p));}
 
 function punchPencil6434(){const b=el640('button','punchEditIcon6434');b.type='button';b.innerHTML=icon5('pencil6434');b.setAttribute('aria-label','Stempelung bearbeiten');b.title='Stempelung bearbeiten';b.onclick=openPunchEdit6433;return b}
 
 function punchStatusHead6434(title,text){const head=el640('span','punchStatusHead6434'),words=el640('span','',text);head.append(words,punchPencil6434());title.replaceChildren(head);}
+
+// Completed stamps are edited in one draft. Original timestamps and the stored
+// active punch are not modified until the existing entry-save transaction succeeds.
+function punchReviewRange658(p){
+ const b=sheet52.querySelector('#reviewBegin658'),e=sheet52.querySelector('#reviewEnd658'),day=sheet52.querySelector('#reviewEndDay658');
+ if(!b||!e||!day)return {begin:time(punchBegin6433(p)),end:punchEndValue623(p),duration:punchEndValue623(p)?ccDuration648(time(punchBegin6433(p)),punchEndValue623(p)):null};
+ const begin=b.value,end=e.value,autoB=roundPunch53(new Date(p.in)),autoE=roundPunchOut623(new Date(p.out));
+ const bad=message=>({begin,end:'',duration:null,error:message});
+ if(!clock620(begin)||!clock620(end)||![p.day,add(p.day,1)].includes(day.value))return bad('Bitte gültige Arbeitszeiten eingeben.');
+ const begin6433=begin===time(autoB)&&iso(autoB)===p.day?undefined:p.day+'T'+begin;
+ const end6433=end===time(autoE)&&day.value===iso(autoE)?undefined:day.value+'T'+end;
+ const error=punchCorrectionError6433(p,begin6433,end6433);
+ if(error)return bad(error);
+ const candidate={...p,begin6433,end6433};
+ if(!punchRange6433(candidate))return bad('Arbeitszeit muss innerhalb eines Arbeitstages unter 24 Stunden liegen.');
+ return {begin,end,duration:ccDuration648(begin,end)};
+}
+
+function mountPunchReview658(p,line){
+ const form=sheet52.querySelector('.punchReview541'),done=sheet52.querySelector('button.save');
+ if(!form||!done)return;
+ const [bf,lu,extra]=form.querySelectorAll('input,select,textarea');
+ const range=el640('div','settings617 punchDay658'),date=el640('p','settingsHint611',dt(p.day).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));range.append(date);
+ const fields=section617(range,'Arbeitszeit');
+ for(let i=timeButtons52.length-1;i>=0;i--)if(timeButtons52[i][0].dataset.punchTime6434!==undefined&&!timeButtons52[i][0].isConnected)timeButtons52.splice(i,1);
+ function field(title,id,type,value){const row=el640('label','punchRow6434'),f=document.createElement('input');f.id=id;f.type=type;f.value=value;f.required=true;f.setAttribute('aria-label',title);row.append(iconLabel617(type==='date'?'calendar':'clock',title),f);fields.append(row);if(type==='time'){f.hidden=true;f.dataset.punchTime6434='';const b=el640('button','timeButton52');b.type='button';b.setAttribute('aria-label',title+' auswählen');b.setAttribute('aria-expanded','false');b.onclick=e=>{e.preventDefault();timePicker52(f)};row.append(b);timeButtons52.push([f,b])}return f}
+ const begin=field('Arbeitsbeginn','reviewBegin658','time',time(punchBegin6433(p)));
+ const end=field('Arbeitsende','reviewEnd658','time',time(punchEnd6433(p)));
+ const day=field('Datum Arbeitsende','reviewEndDay658','date',iso(punchEnd6433(p)));day.min=p.day;day.max=add(p.day,1);
+ const original=el640('details','punchOriginal658'),summary=el640('summary','','Originale Stempelzeiten');original.append(summary);
+ for(const [label,raw] of [['Eingestempelt',p.in],['Ausgestempelt',p.out]]){const stamp=originalStamp6432(raw,p.day);if(stamp)original.append(el640('p','settingsHint611',label+': '+stamp.time+(stamp.date?' · '+stamp.date:'')))}
+ range.append(original);line.replaceWith(range);syncTime52();
+ button640(original,'Gerundete Stempelzeiten übernehmen',()=>{const a=roundPunch53(new Date(p.in)),b=roundPunchOut623(new Date(p.out));begin.value=time(a);end.value=time(b);day.value=iso(b);syncTime52();refresh()});
+ // Duration-based breakfast/lunch/other pauses remain compatible with existing backups.
+ const pauses=el640('div','settings617 punchPauses658'),pauseCard=section617(pauses,'Weitere Pausen nach Uhrzeit'),list=el640('div','pauseList658');pauseCard.append(list);
+ button640(pauseCard,'+ Pause hinzufügen',()=>addPause());
+ const hint=el640('p','settingsHint611','Zeitintervalle werden als zusätzliche Pausenminuten übernommen. Bestehende Pausen werden nicht automatisch ersetzt.');pauses.append(hint);form.after(pauses);
+ const totals=el640('div','settingsCard611 punchTotals658'),gross=el640('strong'),pauseTotal=el640('strong');
+ for(const [label,value] of [['Anwesenheit',gross],['Pause gesamt',pauseTotal]]){const row=el640('div','punchRow6434');row.append(el640('span','',label),value);totals.append(row)}pauses.after(totals);
+ const status=el640('p','settingsHint611');status.setAttribute('role','status');totals.after(status);
+ const rows=[];let baseExtra=Number(extra.value)||0;
+ function addPause(){if(!rows.length)baseExtra=Number(extra.value)||0;const row=el640('div','pauseInterval658'),from=document.createElement('input'),to=document.createElement('input');for(const [input,label] of [[from,'Von'],[to,'Bis']]){input.type='time';input.required=true;input.setAttribute('aria-label',label+' – zusätzliche Pause');const l=el640('label','',label);l.append(input);row.append(l);input.addEventListener('input',refresh)}const remove=el640('button','','Entfernen');remove.type='button';remove.onclick=()=>{rows.splice(rows.findIndex(x=>x.row===row),1);row.remove();refresh()};row.append(remove);rows.push({row,from,to});list.append(row);refresh()}
+
+ let updating=false;
+ function refresh(){if(updating)return;updating=true;try{const r=punchReviewRange658(p),v=punchPauseMinutes658(r,rows.map(({from,to})=>[from.value,to.value]));if(rows.length){extra.readOnly=true;extra.value=String(baseExtra+(v.minutes??0))}else if(extra.readOnly){extra.readOnly=false;extra.value=String(baseExtra)}else baseExtra=Number(extra.value)||0;
+ const pause=Number(bf.value)+Number(lu.value)+Number(extra.value);const error=v.error||(!extra.checkValidity()||!Number.isInteger(pause)||pause<0||pause>r.duration?'Pause darf nicht länger als die Anwesenheit sein.':'');
+ gross.textContent=r.duration===null?'–':fmt(r.duration);pauseTotal.textContent=fmt(pause);status.textContent=error||'';done.disabled=!!error;
+ // Notify existing balance, note and cost-centre renderers with the combined pause value.
+ extra.dispatchEvent(new Event('input',{bubbles:true}));
+ }finally{updating=false}}
+ for(const f of [begin,end,day,bf,lu,extra])f.addEventListener('input',refresh);
+ const save=done.onclick;done.onclick=()=>{refresh();if(done.disabled||state.punch53!==p)return;const r=punchReviewRange658(p),oldB=$('begin').value,oldE=$('end').value;$('begin').value=r.begin;$('end').value=r.end;try{return save()}finally{if(state.punch53===p){$('begin').value=oldB;$('end').value=oldE;syncTime52();preview()}}};
+ const manual=[...sheet52.querySelectorAll('button')].find(b=>b.textContent==='Manuell bearbeiten');if(manual){const old=manual.onclick;manual.onclick=()=>{refresh();if(!done.disabled)return old()}};
+ refresh();
+}
+
+function punchPauseMinutes658(range,intervals){
+ if(range.duration===null)return {error:range.error||'Bitte gültige Arbeitszeit eingeben.'};
+ const start=mins(range.begin),limit=start+range.duration,spans=[];
+ for(const [from,to] of intervals){
+  if(!clock620(from)||!clock620(to))return {error:'Bitte Beginn und Ende jeder zusätzlichen Pause angeben.'};
+  if(from===to)return {error:'Eine Pause muss eine positive Dauer haben.'};
+  let a=mins(from),b=mins(to);if(a<start)a+=1440;if(b<a)b+=1440;
+  if(a<start||b>limit)return {error:'Pausen müssen innerhalb der Arbeitszeit liegen.'};
+  spans.push([a,b]);
+ }
+ spans.sort((a,b)=>a[0]-b[0]);
+ if(spans.some((x,i)=>i>0&&x[0]<spans[i-1][1]))return {error:'Zusätzliche Pausen dürfen sich nicht überschneiden.'};
+ return {minutes:spans.reduce((n,[a,b])=>n+b-a,0)};
+}
